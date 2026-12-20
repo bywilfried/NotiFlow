@@ -2,312 +2,132 @@ package co.adityarajput.notifilter.views.screens
 
 import android.app.TimePickerDialog
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.models.Action
-import co.adityarajput.notifilter.data.models.TimeRange
 import co.adityarajput.notifilter.data.models.Schedule
+import co.adityarajput.notifilter.data.models.WeeklySlot
 import co.adityarajput.notifilter.viewmodels.FormError
 import co.adityarajput.notifilter.viewmodels.UpsertFilterViewModel
-import co.adityarajput.notifilter.views.components.ErrorText
 import co.adityarajput.notifilter.views.components.DurationInput
+import co.adityarajput.notifilter.views.components.ErrorText
 import java.text.DateFormatSymbols
 import java.util.Locale
 
 @Composable
 fun SchedulePage(viewModel: UpsertFilterViewModel) {
-    val context = LocalContext.current
     val schedule = viewModel.state.values.schedule
+    val slots = schedule.normalizedSlots()
     val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val days = DateFormatSymbols.getInstance(locale).weekdays
+    val names = scheduleDays.map { days[it] }
+    var editing by remember { mutableStateOf<Int?>(null) }
+    var notice by remember { mutableStateOf(false) }
 
-    var pickerTarget by remember {
-        mutableStateOf<Triple<Int, Int, Boolean>?>(null)
+    fun updateSchedule(updated: Schedule) {
+        viewModel.updateForm(viewModel.state.page, viewModel.state.values.copy(schedule = updated))
     }
 
-    LaunchedEffect(pickerTarget) {
-        val target = pickerTarget ?: return@LaunchedEffect
-        val (day, rangeIndex, isEnd) = target
-        val range = schedule.ranges[day]?.getOrNull(rangeIndex)
-
-        if (range == null) {
-            pickerTarget = null
-            return@LaunchedEffect
-        }
-
-        val initialMinutes = if (isEnd) {
-            range.end.coerceAtMost(1439)
-        } else {
-            range.start
-        }
-
-        TimePickerDialog(
-            context,
-            { _, hour, minute ->
-                val newMinutes = if (isEnd && hour == 0 && minute == 0) 1440 else hour * 60 + minute
-                val newRanges = schedule.ranges.toMutableMap()
-                val ranges = newRanges[day].orEmpty().toMutableList()
-
-                if (rangeIndex in ranges.indices) {
-                    val current = ranges[rangeIndex]
-                    ranges[rangeIndex] = if (isEnd) {
-                        current.copy(end = newMinutes)
-                    } else {
-                        current.copy(start = newMinutes)
-                    }
-                    newRanges[day] = ranges
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(
-                            schedule = schedule.copy(ranges = newRanges),
-                        ),
-                    )
-                }
-                pickerTarget = null
-            },
-            initialMinutes / 60,
-            initialMinutes % 60,
-            true,
-        ).apply {
-            setOnCancelListener {
-                pickerTarget = null
-            }
-        }.show()
-    }
-
-    Text(
-        stringResource(R.string.schedule_page_title),
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Normal,
-    )
-
+    Text(stringResource(R.string.schedule_page_title), style = MaterialTheme.typography.titleMedium)
     if (viewModel.state.error == FormError.INVALID_TIME_RANGE) {
-        ErrorText(R.string.invalid_time_range)
+        ErrorText(if (schedule.coversWholeWeek()) R.string.weekly_slot_full_week else R.string.invalid_time_range)
     }
 
-    WeeklyTimeline(schedule, locale)
+    WeeklyTimeline(schedule, slots, locale) { editing = it }
+    if (notice) {
+        Text(
+            stringResource(R.string.weekly_slot_merged),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
 
-    Column(
-        Modifier.fillMaxWidth(),
-    ) {
-        scheduleDays.forEach { day ->
-            val dayName = DateFormatSymbols.getInstance(locale).weekdays[day]
-            val ranges = schedule.ranges[day].orEmpty()
-
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = dimensionResource(R.dimen.padding_small)),
+    slots.forEachIndexed { index, slot ->
+        OutlinedCard(
+            modifier = Modifier.fillMaxWidth().clickable { editing = index },
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        Modifier
-                            .background(
-                                if (ranges.isNotEmpty()) MaterialTheme.colorScheme.primary
-                                else Color.Transparent,
-                                CircleShape,
-                            )
-                            .padding(dimensionResource(R.dimen.padding_small))
-                            .selectable(ranges.isNotEmpty()) {
-                                if (ranges.isEmpty()) {
-                                    val newRanges = schedule.ranges.toMutableMap()
-                                    newRanges[day] = listOf(TimeRange(0, 60))
-                                    viewModel.updateForm(
-                                        viewModel.state.page,
-                                        viewModel.state.values.copy(
-                                            schedule = schedule.copy(ranges = newRanges),
-                                        ),
-                                    )
-                                } else {
-                                    val newRanges = schedule.ranges.toMutableMap()
-                                    newRanges.remove(day)
-                                    viewModel.updateForm(
-                                        viewModel.state.page,
-                                        viewModel.state.values.copy(
-                                            schedule = schedule.copy(ranges = newRanges),
-                                        ),
-                                    )
-                                }
-                            },
-                    ) {
-                        Text(
-                            dayName,
-                            color = if (ranges.isNotEmpty())
-                                MaterialTheme.colorScheme.onPrimary
-                            else
-                                MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-
-                    Spacer(
-                        Modifier.width(
-                            dimensionResource(R.dimen.padding_medium)
-                        )
-                    )
-
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(slotLabel(slot.start, names, locale), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        if (ranges.isEmpty()) {
-                            stringResource(R.string.no_time_ranges)
-                        } else {
-                            pluralStringResource(
-                                R.plurals.time_range_count,
-                                ranges.size,
-                                ranges.size,
-                            )
-                        },
-                        style = MaterialTheme.typography.labelLarge,
+                        "→ " + slotLabel(slot.end, names, locale),
+                        style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-
-                ranges.forEachIndexed { rangeIndex, range ->
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(
-                                start = dimensionResource(R.dimen.padding_large)
-                            ),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            String.format(
-                                Locale.getDefault(),
-                                "%02d:%02d",
-                                range.start / 60,
-                                range.start % 60,
-                            ),
-                            Modifier.clickable {
-                                pickerTarget = Triple(day, rangeIndex, false)
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                            textDecoration = TextDecoration.Underline,
-                        )
-
-                        Text(
-                            stringResource(R.string.to),
-                            Modifier.padding(
-                                horizontal = dimensionResource(R.dimen.padding_small)
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-
-                        Text(
-                            if (range.end == 1440) {
-                                "24:00"
-                            } else {
-                                String.format(
-                                    Locale.getDefault(),
-                                    "%02d:%02d",
-                                    range.end / 60,
-                                    range.end % 60,
-                                )
-                            },
-                            Modifier.clickable {
-                                pickerTarget = Triple(day, rangeIndex, true)
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                            textDecoration = TextDecoration.Underline,
-                        )
-
-                        Text(
-                            "×",
-                            Modifier
-                                .padding(
-                                    start = dimensionResource(
-                                        R.dimen.padding_small
-                                    )
-                                )
-                                .clickable {
-                                    val newRanges = schedule.ranges.toMutableMap()
-                                    val updatedRanges = newRanges[day]
-                                        .orEmpty()
-                                        .toMutableList()
-                                    updatedRanges.removeAt(rangeIndex)
-
-                                    if (updatedRanges.isEmpty()) {
-                                        newRanges.remove(day)
-                                    } else {
-                                        newRanges[day] = updatedRanges
-                                    }
-
-                                    viewModel.updateForm(
-                                        viewModel.state.page,
-                                        viewModel.state.values.copy(
-                                            schedule = schedule.copy(
-                                                ranges = newRanges
-                                            ),
-                                        ),
-                                    )
-                                },
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
+                IconButton({ editing = index }) {
+                    Icon(painterResource(R.drawable.edit), stringResource(R.string.weekly_slot_edit))
                 }
-
-                Text(
-                    stringResource(R.string.add_time_range),
-                    Modifier
-                        .padding(
-                            start = dimensionResource(R.dimen.padding_large)
-                        )
-                        .clickable {
-                            val newRanges = schedule.ranges.toMutableMap()
-                            val updatedRanges = newRanges[day].orEmpty().toMutableList()
-                            updatedRanges.add(TimeRange(0, 60))
-                            newRanges[day] = updatedRanges
-                            viewModel.updateForm(
-                                viewModel.state.page,
-                                viewModel.state.values.copy(
-                                    schedule = schedule.copy(
-                                        ranges = newRanges
-                                    ),
-                                ),
-                            )
-                        },
-                    style = MaterialTheme.typography.labelLarge,
-                    textDecoration = TextDecoration.Underline,
-                )
+                IconButton({
+                    updateSchedule(Schedule.fromWeeklySlots(slots.filterIndexed { i, _ -> i != index }))
+                    notice = false
+                }) {
+                    Icon(painterResource(R.drawable.delete), stringResource(R.string.delete))
+                }
             }
+        }
+    }
+
+    OutlinedButton(onClick = { editing = -1 }, modifier = Modifier.fillMaxWidth()) {
+        Icon(painterResource(R.drawable.add), null)
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.weekly_slot_add))
+    }
+
+    editing?.let { index ->
+        key(index) {
+            SlotEditor(
+                slot = slots.getOrNull(index),
+                names = names,
+                locale = locale,
+                onDismiss = { editing = null },
+                onSave = { slot ->
+                    val proposed = slots.toMutableList()
+                    if (index < 0) proposed.add(slot)
+                    else if (index in proposed.indices) proposed[index] = slot
+                    val updated = Schedule.fromWeeklySlots(proposed)
+                    if (!updated.isRangeValid()) false
+                    else {
+                        notice = updated.normalizedSlots().size < proposed.size
+                        updateSchedule(updated)
+                        editing = null
+                        true
+                    }
+                },
+            )
         }
     }
 
     if (viewModel.state.error == FormError.BLANK_FIELDS) {
         ErrorText(R.string.empty_active_days)
     }
-
-    if (viewModel.state.values.action.let {
-            it is Action.DELAY && it.delayLength == null
-        }) {
+    if (viewModel.state.values.action.let { it is Action.DELAY && it.delayLength == null }) {
         Text(
             stringResource(R.string.delay_action_reminder),
             style = MaterialTheme.typography.labelLarge,
@@ -350,14 +170,90 @@ fun SchedulePage(viewModel: UpsertFilterViewModel) {
     }
 }
 
+private fun slotLabel(minute: Int, names: List<String>, locale: Locale): String {
+    val local = minute % WeeklySlot.WEEK
+    return "${names[local / WeeklySlot.DAY]} ${timelineTime(local % WeeklySlot.DAY, locale)}"
+}
+
+@Composable
+private fun SlotEditor(
+    slot: WeeklySlot?,
+    names: List<String>,
+    locale: Locale,
+    onDismiss: () -> Unit,
+    onSave: (WeeklySlot) -> Boolean,
+) {
+    val context = LocalContext.current
+    var startDay by remember { mutableIntStateOf(slot?.start?.div(WeeklySlot.DAY) ?: 0) }
+    var endDay by remember { mutableIntStateOf(slot?.end?.rem(WeeklySlot.WEEK)?.div(WeeklySlot.DAY) ?: 1) }
+    var startMinute by remember { mutableIntStateOf(slot?.start?.rem(WeeklySlot.DAY) ?: 1110) }
+    var endMinute by remember { mutableIntStateOf(slot?.end?.rem(WeeklySlot.DAY) ?: 510) }
+    var warning by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(if (slot == null) R.string.weekly_slot_add else R.string.weekly_slot_edit)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.weekly_slot_start), style = MaterialTheme.typography.labelLarge)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SlotDaySelector(names, startDay, { startDay = it; warning = false }, Modifier.weight(1f))
+                    OutlinedButton(onClick = {
+                        TimePickerDialog(context, { _, h, m -> startMinute = h * 60 + m; warning = false },
+                            startMinute / 60, startMinute % 60, true).show()
+                    }) { Text(timelineTime(startMinute, locale)) }
+                }
+                Text(stringResource(R.string.weekly_slot_end), style = MaterialTheme.typography.labelLarge)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SlotDaySelector(names, endDay, { endDay = it; warning = false }, Modifier.weight(1f))
+                    OutlinedButton(onClick = {
+                        TimePickerDialog(context, { _, h, m -> endMinute = h * 60 + m; warning = false },
+                            endMinute / 60, endMinute % 60, true).show()
+                    }) { Text(timelineTime(endMinute, locale)) }
+                }
+                if (endDay * WeeklySlot.DAY + endMinute < startDay * WeeklySlot.DAY + startMinute) {
+                    Text(stringResource(R.string.weekly_slot_next_week), style = MaterialTheme.typography.bodySmall)
+                }
+                if (warning) {
+                    Text(stringResource(R.string.weekly_slot_full_week), color = MaterialTheme.colorScheme.error)
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = {
+                val start = startDay * WeeklySlot.DAY + startMinute
+                var end = endDay * WeeklySlot.DAY + endMinute
+                if (end <= start) end += WeeklySlot.WEEK
+                warning = if (end - start >= WeeklySlot.WEEK) true else !onSave(WeeklySlot(start, end))
+            }) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun SlotDaySelector(names: List<String>, current: Int, update: (Int) -> Unit, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    Box(modifier) {
+        OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+            Text(names[current])
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            names.forEachIndexed { index, name ->
+                DropdownMenuItem(text = { Text(name) }, onClick = { update(index); open = false })
+            }
+        }
+    }
+}
+
 private val scheduleDays = listOf(2, 3, 4, 5, 6, 7, 1)
 
 private fun timelineTime(minutes: Int, locale: Locale): String =
     String.format(locale, "%02d:%02d", minutes / 60, minutes % 60)
 
-/** Read-only preview of exactly the currently configured daily ranges. */
+/** Exact-minute timeline; tapping a colored segment opens its continuous slot. */
 @Composable
-private fun WeeklyTimeline(schedule: Schedule, locale: Locale) {
+private fun WeeklyTimeline(schedule: Schedule, slots: List<WeeklySlot>, locale: Locale, onEdit: (Int) -> Unit) {
     val activeColor = MaterialTheme.colorScheme.primary
     val inactiveColor = MaterialTheme.colorScheme.surfaceVariant
     val gridColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.26f)
@@ -374,6 +270,11 @@ private fun WeeklyTimeline(schedule: Schedule, locale: Locale) {
             stringResource(R.string.weekly_timeline_title),
             style = MaterialTheme.typography.titleSmall,
         )
+        Text(
+            stringResource(R.string.weekly_timeline_edit_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -388,7 +289,7 @@ private fun WeeklyTimeline(schedule: Schedule, locale: Locale) {
                 Text(stringResource(R.string.weekly_timeline_inactive), style = MaterialTheme.typography.labelSmall)
             }
         }
-        scheduleDays.forEach { day ->
+        scheduleDays.forEachIndexed { dayIndex, day ->
             val ranges = schedule.ranges[day].orEmpty()
                 .filter { it.start in 0..1440 && it.end in 0..1440 && it.start < it.end }
             val summary = if (ranges.isEmpty()) stringResource(R.string.no_time_ranges)
@@ -409,6 +310,16 @@ private fun WeeklyTimeline(schedule: Schedule, locale: Locale) {
                 Canvas(
                     Modifier.weight(1f).height(16.dp)
                         .clip(RoundedCornerShape(4.dp))
+                        .pointerInput(slots, dayIndex) {
+                            detectTapGestures { point ->
+                                if (size.width > 0) {
+                                    val minute = dayIndex * WeeklySlot.DAY +
+                                        (point.x / size.width * WeeklySlot.DAY).toInt().coerceIn(0, WeeklySlot.DAY - 1)
+                                    val index = slots.indexOfFirst { it.contains(minute) }
+                                    if (index >= 0) onEdit(index)
+                                }
+                            }
+                        }
                         .semantics { contentDescription = description },
                 ) {
                     drawRect(inactiveColor)

@@ -6,7 +6,24 @@ import co.adityarajput.notifilter.R
 import kotlinx.serialization.Serializable
 import java.time.Instant
 import java.time.ZonedDateTime
+import java.time.LocalTime
+import java.time.ZoneId
 import java.util.Calendar
+
+/** Minutes since Monday 00:00; end can cross into the following week. */
+data class WeeklySlot(val start: Int, val end: Int) {
+    init {
+        require(start in 0 until WEEK && end > start && end <= start + WEEK)
+    }
+
+    fun contains(minute: Int): Boolean =
+        minute in start until end || minute + WEEK in start until end
+
+    companion object {
+        const val DAY = 1440
+        const val WEEK = 7 * DAY
+    }
+}
 
 @Serializable
 data class Schedule(val ranges: Map<Int, List<TimeRange>> = (1..7).associateWith { emptyList() }) {
@@ -32,29 +49,100 @@ data class Schedule(val ranges: Map<Int, List<TimeRange>> = (1..7).associateWith
         return ranges[day].orEmpty().any { minute >= it.start && minute < it.end }
     }
 
+    /** Rejoin daily fragments, including Sunday -> Monday, without changing stored coverage. */
+    fun normalizedSlots(): List<WeeklySlot> {
+        val pieces = ranges.flatMap { (day, dayRanges) ->
+            if (day !in 1..7) emptyList()
+            else {
+                val base = ((day + 5) % 7) * WeeklySlot.DAY
+                dayRanges.filter { it.start in 0 until WeeklySlot.DAY && it.end in 1..WeeklySlot.DAY && it.start < it.end }
+                    .map { WeeklySlot(base + it.start, base + it.end) }
+            }
+        }
+        return mergeWeeklySlots(pieces)
+    }
+
+    fun coversWholeWeek(): Boolean =
+        normalizedSlots().any { it.end - it.start == WeeklySlot.WEEK }
+
     fun endOfActiveRange(now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime? {
-        val day = now.dayOfWeek.value % 7 + 1
-        val minute = now.hour * 60 + now.minute
-        val range = ranges[day].orEmpty().filter { minute >= it.start && minute < it.end }.maxByOrNull { it.end } ?: return null
-        return boundary(now, range.end)
+        val minute = (now.dayOfWeek.value - 1) * WeeklySlot.DAY + now.hour * 60 + now.minute
+        val slot = normalizedSlots().firstOrNull { it.contains(minute) } ?: return null
+
+        // Existing all-week filters retain their former daily boundary behavior.
+        // The editor rejects saving such coverage, but runtime must not drop existing notifications.
+        if (slot.end - slot.start == WeeklySlot.WEEK) {
+            val day = now.dayOfWeek.value % 7 + 1
+            val minuteOfDay = now.hour * 60 + now.minute
+            val range = ranges[day].orEmpty().filter { minuteOfDay in it.start until it.end }
+                .maxByOrNull { it.end } ?: return null
+            return boundary(now.toLocalDate(), range.end, now)
+        }
+
+        val monday = now.toLocalDate().minusDays((now.dayOfWeek.value - 1).toLong())
+        val end = if (minute < slot.start) slot.end - WeeklySlot.WEEK else slot.end
+        // Calendar arithmetic keeps local wall-clock times across daylight saving changes.
+        return boundary(monday, end, now)
     }
 
     fun predictedRelease(committedUntil: Long): Long? {
-        var cursor = Instant.ofEpochMilli(committedUntil).atZone(java.time.ZoneId.systemDefault()).withSecond(0).withNano(0)
-        val minimum = committedUntil
-        val seen = mutableSetOf<Pair<Int, Int>>()
-        while (true) {
-            val day = cursor.dayOfWeek.value % 7 + 1
-            val minute = cursor.hour * 60 + cursor.minute
-            if (!seen.add(day to minute)) return null
-            val touching = ranges[day].orEmpty().filter { (it.start <= minute && minute < it.end) || it.start == minute }.maxByOrNull { it.end }
-                ?: return maxOf(minimum, cursor.toInstant().toEpochMilli())
-            val next = boundary(cursor, touching.end)
-            if (!next.isAfter(cursor)) return maxOf(minimum, cursor.toInstant().toEpochMilli())
-            cursor = next
-        }
+        if (coversWholeWeek()) return null
+        val cursor = Instant.ofEpochMilli(committedUntil).atZone(ZoneId.systemDefault())
+        val end = endOfActiveRange(cursor) ?: return committedUntil
+        return maxOf(committedUntil, end.toInstant().toEpochMilli())
     }
 
-    private fun boundary(base: ZonedDateTime, minute: Int): ZonedDateTime = if (minute == 1440) base.plusDays(1).toLocalDate().atStartOfDay(base.zone) else base.withHour(minute / 60).withMinute(minute % 60).withSecond(0).withNano(0)
-    fun isRangeValid() = ranges.values.flatten().all { it.start in 0..1440 && it.end in 0..1440 && it.start < it.end }
+    private fun boundary(base: java.time.LocalDate, minute: Int, now: ZonedDateTime): ZonedDateTime {
+        val date = base.plusDays((minute / WeeklySlot.DAY).toLong())
+        val localMinute = minute % WeeklySlot.DAY
+        val boundary = date.atTime(LocalTime.of(localMinute / 60, localMinute % 60)).atZone(now.zone)
+        return if (!boundary.isAfter(now)) boundary.withLaterOffsetAtOverlap() else boundary
+    }
+
+    fun isRangeValid() =
+        ranges.keys.all { it in 1..7 } &&
+            ranges.values.flatten().all { it.start in 0..1440 && it.end in 0..1440 && it.start < it.end } &&
+            !coversWholeWeek()
+
+    companion object {
+        /** Store the edited weekly intervals in the existing Room/JSON representation. */
+        fun fromWeeklySlots(slots: List<WeeklySlot>): Schedule {
+            val ranges = mutableMapOf<Int, MutableList<TimeRange>>()
+            for (slot in mergeWeeklySlots(slots)) {
+                var cursor = slot.start
+                while (cursor < slot.end) {
+                    val minute = cursor % WeeklySlot.WEEK
+                    val day = (minute / WeeklySlot.DAY + 1) % 7 + 1
+                    val start = minute % WeeklySlot.DAY
+                    val duration = minOf(slot.end - cursor, WeeklySlot.DAY - start)
+                    ranges.getOrPut(day) { mutableListOf() }.add(TimeRange(start, start + duration))
+                    cursor += duration
+                }
+            }
+            return Schedule(ranges.mapValues { (_, entries) -> entries.sortedBy { it.start } })
+        }
+
+        private fun mergeWeeklySlots(slots: List<WeeklySlot>): List<WeeklySlot> {
+            val week = WeeklySlot.WEEK
+            // Split intervals at the week boundary, merge overlapping or touching parts,
+            // then join the Sunday and Monday ends when they are contiguous.
+            val pieces = slots.flatMap { slot ->
+                if (slot.end > week) listOf(slot.start to week, 0 to (slot.end - week))
+                else listOf(slot.start to slot.end)
+            }.sortedBy { it.first }
+            val merged = mutableListOf<WeeklySlot>()
+            for ((start, end) in pieces) {
+                val last = merged.lastOrNull()
+                if (last != null && start <= last.end) {
+                    merged[merged.lastIndex] = WeeklySlot(last.start, maxOf(last.end, end))
+                } else merged.add(WeeklySlot(start, end))
+            }
+            if (merged.size > 1 && merged.first().start == 0 && merged.last().end == week) {
+                val first = merged.removeAt(0)
+                val last = merged.removeAt(merged.lastIndex)
+                merged.add(WeeklySlot(last.start, week + first.end))
+            }
+            return merged.sortedBy { it.start }
+        }
+    }
 }
