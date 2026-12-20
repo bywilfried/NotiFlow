@@ -78,7 +78,7 @@ fun FiltersScreen(
                     var menuOpen by remember { mutableStateOf(false) }
                     Tile(
                         filter.title, filter.action.verb(), if (filter.app == Any) stringResource(R.string.any_app) else filter.app.name,
-                        if (!filter.historyEnabled) stringResource(R.string.history_disabled) else pluralStringResource(R.plurals.hit, filter.hits, filter.hits),
+                        if (!filter.historyEnabled) stringResource(R.string.history_disabled) else null,
                         filter.schedule.description,
                         { if (!isAdjustingPriorities) menuOpen = true }, null,
                         {
