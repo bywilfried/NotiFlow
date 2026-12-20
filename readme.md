@@ -14,6 +14,16 @@ Instead of simply enabling or disabling notifications for an entire app, NotiFlo
 
 > **Project status:** NotiFlow is under active development. The `dev/next-version` branch contains the current NotiFlow development version.
 
+## 📱 Screenshots
+
+<p align="center">
+  <img src="metadata/en-US/images/phoneScreenshots/1.png" alt="NotiFlow filter cards in dark mode" width="300" />
+  &nbsp;&nbsp;
+  <img src="metadata/en-US/images/phoneScreenshots/2.png" alt="Interactive weekly schedule and continuous time slots in NotiFlow" width="300" />
+</p>
+
+<p align="center"><em>Modern filter overview and interactive weekly scheduling — NotiFlow 5.0.0</em></p>
+
 ## Features
 
 ### 🎯 Flexible notification matching
@@ -51,22 +61,24 @@ Filters can also be run manually against current notifications, or configured wi
 
 ### ⏰ Advanced scheduling
 
-Rules can be restricted to specific times of the week.
+Visualize your entire weekly schedule at a glance with the **interactive weekly timeline**. Tap a highlighted period to edit its start and end.
 
-NotiFlow supports **multiple independent time ranges for each day**, allowing schedules such as:
+- Create continuous time slots spanning multiple days.
+- Automatically sort and merge adjacent or overlapping periods.
+- Schedule across midnight and the Sunday-to-Monday boundary.
+- See all seven days of active and inactive periods in one overview.
+
+For example, postpone work notifications overnight and throughout the weekend:
 
 ```text
-Monday–Friday
-00:00 → 09:00
-19:00 → 24:00
-
-Saturday–Sunday
-00:00 → 24:00
+Monday 18:30 → Tuesday 08:30
+Tuesday 18:30 → Wednesday 08:30
+Wednesday 18:30 → Thursday 08:30
+Thursday 18:30 → Friday 08:30
+Friday 18:30 → Monday 08:30
 ```
 
-There is no fixed limit to the number of time ranges you can add to a day.
-
-For delayed notifications, Android keeps the notification snoozed until the end of the currently active time range. When it returns, NotiFlow evaluates the notification again, so consecutive or all-day ranges continue to behave consistently.
+With the “while filter is active” delay mode, notifications are snoozed until the end of the continuous active period. Existing daily ranges are automatically regrouped into continuous slots.
 
 ### 🧾 History and controls
 
@@ -84,8 +96,15 @@ NotiFlow currently includes:
 
 - English 🇬🇧
 - French 🇫🇷
-- Chinese (Simplified and Traditional)
-- System language selection
+- Spanish 🇪🇸
+- German 🇩🇪
+- Italian 🇮🇹
+- Portuguese 🇵🇹
+- Dutch 🇳🇱
+- Simplified Chinese 🇨🇳
+- Traditional Chinese (Hong Kong 🇭🇰 and Taiwan 🇹🇼)
+
+System language selection is available; Chinese translations may fall back to English for untranslated strings.
 
 The language can be changed directly from the application settings.
 
@@ -152,7 +171,7 @@ Original project:
 
 **https://github.com/BURG3R5/NotiFilter**
 
-NotiFlow keeps the powerful rule-based notification management foundation of NotiFilter while expanding it with features such as more flexible scheduling, multiple time ranges per day, application-wide notification matching, additional localization work, independent branding, and continued experimentation around notification control.
+NotiFlow keeps the powerful rule-based notification management foundation of NotiFilter while expanding it with features such as more flexible scheduling, continuous weekly time slots and interactive schedule visualization, application-wide notification matching, additional localization work, independent branding, and continued experimentation around notification control.
 
 The original NotiFilter wiki remains a useful reference for functionality inherited from the upstream project:
 
