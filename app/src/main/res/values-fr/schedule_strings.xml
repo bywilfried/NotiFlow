@@ -6,4 +6,7 @@
         <item quantity="one">%1$d plage horaire</item>
         <item quantity="other">%1$d plages horaires</item>
     </plurals>
+    <string name="weekly_timeline_title">Aperçu de la semaine</string>
+    <string name="weekly_timeline_active">Filtre actif</string>
+    <string name="weekly_timeline_inactive">Hors plage</string>
 </resources>
