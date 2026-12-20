@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_time_ranges">Geen tijdvakken</string>
+    <string name="add_time_range">+ Tijdvak toevoegen</string>
+    <plurals name="time_range_count">
+        <item quantity="one">%1$d tijdvak</item>
+        <item quantity="other">%1$d tijdvakken</item>
+    </plurals>
+    <string name="weekly_timeline_title">Weekoverzicht</string>
+    <string name="weekly_timeline_active">Actieve perioden</string>
+    <string name="weekly_timeline_inactive">Buiten planning</string>
+    <string name="weekly_slot_add">Tijdvak toevoegen</string>
+    <string name="weekly_slot_edit">Tijdvak bewerken</string>
+    <string name="weekly_slot_start">Begin</string>
+    <string name="weekly_slot_end">Einde</string>
+    <string name="weekly_slot_next_week">Het einde valt in de volgende week.</string>
+    <string name="weekly_slot_full_week">Er moet minstens één minuut per week buiten de planning blijven.</string>
+    <string name="weekly_slot_merged">Aangrenzende of overlappende tijdvakken zijn samengevoegd.</string>
+    <string name="weekly_timeline_edit_hint">Tik op een gekleurd tijdvak om het te bewerken.</string>
+</resources>

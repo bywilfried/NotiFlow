@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_notifications">Wachtende meldingen</string>
+    <string name="no_pending_notifications">Geen wachtende meldingen</string>
+    <string name="pending_notification_count">%1$d wachtende meldingen</string>
+    <string name="pending_filter_by_filter">Filteren op regel</string>
+    <string name="pending_all_filters">Alle regels</string>
+    <string name="pending_android_snoozes_dev">Alle uitgestelde Android-meldingen (ontwikkelaars)</string>
+    <string name="pending_no_android_snoozes">Android meldt geen uitgestelde meldingen</string>
+    <string name="pending_android_tracked">Bijgehouden door NotiFlow</string>
+    <string name="pending_android_untracked">Niet bijgehouden door NotiFlow</string>
+    <string name="pending_release_planned">Geplande vrijgave: %1$s</string>
+    <string name="pending_android_status_present">Status: nog actief</string>
+    <string name="pending_android_status_missing">Status: verwijderd door Android</string>
+    <string name="pending_release_planned_android_missing">Geplande vrijgave: %1$s · Niet meer gevonden in Android</string>
+    <string name="pending_release_never">Nooit</string>
+    <string name="pending_help_title">Over wachtende meldingen</string>
+    <string name="pending_help_text">Deze lijst toont door NotiFlow vastgehouden meldingen tot de geplande vrijgave. Een melding blijft geregistreerd, ook als Android haar niet langer als uitgesteld meldt, bijvoorbeeld nadat de app haar annuleert of vervangt. De tijd wordt herberekend op basis van actieve regels, nooit vóór de reeds aan Android toegezegde termijn. Een door Android verwijderde melding kan mogelijk niet opnieuw verschijnen.</string>
+    <string name="open_notification_title">Deze melding openen?</string>
+    <string name="open_notification_warning">Bij openen kan de app of Android de inhoud als gelezen of afgehandeld markeren en de melding verwijderen. Een wachtende melding verschijnt dan mogelijk niet op het geplande tijdstip.</string>
+    <string name="open_notification_warning_history">Je opent de bijbehorende inhoud. De app kan deze als gelezen of afgehandeld markeren.</string>
+    <string name="open_notification_confirm">Openen</string>
+    <string name="open_notification_cancel">Annuleren</string>
+</resources>

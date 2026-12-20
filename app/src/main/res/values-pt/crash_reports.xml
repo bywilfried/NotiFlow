@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Relatórios de falhas</string>
+    <string name="crash_reports_description">Ler ou exportar relatórios guardados localmente</string>
+    <string name="crash_report_notification_title">O NotiFlow falhou</string>
+    <string name="crash_report_notification_body">Toque para ler ou exportar o relatório.</string>
+    <string name="crash_report_empty">Sem relatórios de falhas guardados.</string>
+    <string name="crash_report_copy">Copiar</string>
+    <string name="crash_report_export">Exportar</string>
+    <string name="crash_report_copied">Relatório copiado</string>
+    <string name="crash_report_exported">Relatório exportado</string>
+    <string name="crash_report_export_failed">Não foi possível exportar o relatório</string>
+    <string name="crash_report_read_failed">Não foi possível ler o relatório</string>
+    <string name="crash_report_privacy">Os relatórios ficam no dispositivo. Revise-os antes de partilhar: as mensagens de erro podem conter dados pessoais.</string>
+</resources>

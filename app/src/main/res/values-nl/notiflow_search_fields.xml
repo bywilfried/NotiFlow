@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_all_notifications">Alle meldingen</string>
+    <string name="match_search_notification">Zoek een term in de melding</string>
+    <string name="match_advanced_expression">Geavanceerde expressie</string>
+    <string name="search_all_fields">Alle onderstaande velden</string>
+    <string name="search_all_fields_hint">Zoekt in titel, inhoud, subtekst, uitgebreide tekst, samenvatting, tekstregels, gesprekstitel en kanaal.</string>
+    <string name="search_individual_fields">Of kies afzonderlijke velden</string>
+    <string name="search_required">Verplicht</string>
+    <string name="search_required_hint">Verplichte velden moeten overeenkomen. Andere velden worden gecombineerd met OF.</string>
+    <string name="search_term">Term of reguliere expressie</string>
+    <string name="notification_field_title">Titel</string>
+    <string name="notification_field_content">Inhoud</string>
+    <string name="notification_field_subtext">Subtekst</string>
+    <string name="notification_field_big_text">Uitgebreide tekst</string>
+    <string name="notification_field_summary">Samenvatting</string>
+    <string name="notification_field_text_lines">Tekstregels</string>
+    <string name="notification_field_conversation">Gesprekstitel</string>
+    <string name="notification_field_channel">Meldingskanaal</string>
+</resources>

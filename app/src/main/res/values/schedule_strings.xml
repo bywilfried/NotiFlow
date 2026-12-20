@@ -6,4 +6,15 @@
         <item quantity="one">%1$d time range</item>
         <item quantity="other">%1$d time ranges</item>
     </plurals>
+    <string name="weekly_timeline_title">Weekly overview</string>
+    <string name="weekly_timeline_active">Active periods</string>
+    <string name="weekly_timeline_inactive">Outside schedule</string>
+    <string name="weekly_slot_add">Add a slot</string>
+    <string name="weekly_slot_edit">Edit slot</string>
+    <string name="weekly_slot_start">Start</string>
+    <string name="weekly_slot_end">End</string>
+    <string name="weekly_slot_next_week">The end is in the following week.</string>
+    <string name="weekly_slot_full_week">At least one minute per week must remain outside the schedule.</string>
+    <string name="weekly_slot_merged">Overlapping or adjacent slots have been merged.</string>
+    <string name="weekly_timeline_edit_hint">Tap a colored period to edit it.</string>
 </resources>

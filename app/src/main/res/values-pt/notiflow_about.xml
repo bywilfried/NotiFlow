@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_notiflow">Sobre o NotiFlow</string>
+    <string name="notiflow_description">O NotiFlow permite controlar quando e como recebes notificações. Cria regras por aplicação, título ou conteúdo, usa expressões regulares ou avançadas, define horários e escolhe ações como dispensar, adiar, silenciar, agrupar ou substituir notificações.</string>
+    <string name="notiflow_origin">O NotiFlow é um fork independente do NotiFilter de BURG3R5, com horários, traduções e controlo de notificações melhorados.</string>
+    <string name="notiflow_links"><![CDATA[Licença: <a href=\"https://github.com/bywilfried/NotiFlow/blob/main/license\">GNU GPLv3</a><br/>Código-fonte: <a href=\"https://github.com/bywilfried/NotiFlow\">GitHub</a><br/>Projeto original: <a href=\"https://github.com/BURG3R5/NotiFilter\">NotiFilter by BURG3R5</a><br/><a href=\"https://github.com/BURG3R5/NotiFilter/wiki\">NotiFilter wiki</a> — A wiki original continua útil para as funções herdadas.]]></string>
+    <string name="notiflow_maintainer"><![CDATA[NotiFlow — Mantido por <a href=\"https://github.com/bywilfried\">bywilfried</a><br/>Baseado em <a href=\"https://github.com/BURG3R5/NotiFilter\">NotiFilter</a> (BURG3R5)]]></string>
+</resources>

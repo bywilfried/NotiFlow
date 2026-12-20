@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_all_notifications">Alle Benachrichtigungen</string>
+    <string name="match_search_notification">Begriff in der Benachrichtigung suchen</string>
+    <string name="match_advanced_expression">Erweiterter Ausdruck</string>
+    <string name="search_all_fields">Alle unten aufgeführten Felder</string>
+    <string name="search_all_fields_hint">Durchsucht Titel, Inhalt, Untertext, erweiterten Text, Zusammenfassung, Textzeilen, Unterhaltungstitel und Kanal.</string>
+    <string name="search_individual_fields">Oder Felder einzeln auswählen</string>
+    <string name="search_required">Erforderlich</string>
+    <string name="search_required_hint">Pflichtfelder müssen passen. Andere ausgewählte Felder werden mit ODER verknüpft.</string>
+    <string name="search_term">Begriff oder regulärer Ausdruck</string>
+    <string name="notification_field_title">Titel</string>
+    <string name="notification_field_content">Inhalt</string>
+    <string name="notification_field_subtext">Untertext</string>
+    <string name="notification_field_big_text">Erweiterter Text</string>
+    <string name="notification_field_summary">Zusammenfassung</string>
+    <string name="notification_field_text_lines">Textzeilen</string>
+    <string name="notification_field_conversation">Unterhaltungstitel</string>
+    <string name="notification_field_channel">Benachrichtigungskanal</string>
+</resources>

@@ -94,7 +94,7 @@ data class Notification(
         id: Int = 0,
         channelName: String = resolveChannelName(sbn),
     ) : this(
-        sbn.notification.extras.getString(AndroidNotification.EXTRA_TITLE) ?: "",
+        sbn.notification.extras.getCharSequence(AndroidNotification.EXTRA_TITLE)?.toString() ?: "",
         sbn.notification.extras.getCharSequence(AndroidNotification.EXTRA_TEXT)?.toString() ?: "",
         sbn.packageName, sbn.postTime, showInHistory, showInWidget, -1, id,
     ) {
@@ -194,7 +194,7 @@ data class Notification(
             extras.keySet()
                 .asSequence()
                 .filterNot { it in primaryTextKeys }
-                .flatMap { key -> collectText(extras.get(key)).asSequence() }
+                .flatMap { key -> runCatching { collectText(extras.get(key)) }.getOrDefault(emptyList()).asSequence() }
                 .map { it.trim() }
                 .filter { it.isNotEmpty() }
                 .distinct()
@@ -204,7 +204,7 @@ data class Notification(
             null -> emptyList()
             is CharSequence -> listOf(value.toString())
             is Person -> listOfNotNull(value.name?.toString())
-            is Bundle -> value.keySet().flatMap { collectText(value.get(it)) }
+            is Bundle -> value.keySet().flatMap { runCatching { collectText(value.get(it)) }.getOrDefault(emptyList()) }
             is Array<*> -> value.flatMap(::collectText)
             is Iterable<*> -> value.flatMap(::collectText)
             else -> emptyList()

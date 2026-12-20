@@ -20,7 +20,15 @@ import androidx.compose.ui.text.font.FontWeight
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.utils.LANGUAGE_ENGLISH
 import co.adityarajput.notifilter.utils.LANGUAGE_FRENCH
+import co.adityarajput.notifilter.utils.LANGUAGE_SPANISH
+import co.adityarajput.notifilter.utils.LANGUAGE_GERMAN
+import co.adityarajput.notifilter.utils.LANGUAGE_ITALIAN
+import co.adityarajput.notifilter.utils.LANGUAGE_PORTUGUESE
+import co.adityarajput.notifilter.utils.LANGUAGE_DUTCH
 import co.adityarajput.notifilter.utils.LANGUAGE_SYSTEM
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_CN
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_HK
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_TW
 import co.adityarajput.notifilter.utils.appLanguage
 import co.adityarajput.notifilter.utils.setAppLanguage
 
@@ -33,6 +41,14 @@ fun LanguageSettingsCard() {
         LANGUAGE_SYSTEM to R.string.language_system,
         LANGUAGE_ENGLISH to R.string.language_english,
         LANGUAGE_FRENCH to R.string.language_french,
+        LANGUAGE_SPANISH to R.string.language_spanish,
+        LANGUAGE_GERMAN to R.string.language_german,
+        LANGUAGE_ITALIAN to R.string.language_italian,
+        LANGUAGE_PORTUGUESE to R.string.language_portuguese,
+        LANGUAGE_DUTCH to R.string.language_dutch,
+        LANGUAGE_CHINESE_CN to R.string.language_chinese_cn,
+        LANGUAGE_CHINESE_HK to R.string.language_chinese_hk,
+        LANGUAGE_CHINESE_TW to R.string.language_chinese_tw,
     )
     val selectedLabel = languages.firstOrNull { it.first == selectedLanguage }?.second
         ?: R.string.language_system

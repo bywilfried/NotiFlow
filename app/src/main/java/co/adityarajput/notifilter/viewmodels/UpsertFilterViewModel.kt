@@ -1,6 +1,5 @@
 package co.adityarajput.notifilter.viewmodels
 
-import android.app.Notification.FLAG_GROUP_SUMMARY
 import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -92,6 +91,7 @@ class UpsertFilterViewModel(
         val historyEnabled: Boolean = true,
         val widgetEnabled: Boolean = false,
         val priority: Int = 0,
+        val cooldown: Long? = null,
     ) {
         constructor(filter: Filter) : this(
             filterId = filter.id,
@@ -104,6 +104,7 @@ class UpsertFilterViewModel(
             historyEnabled = filter.historyEnabled,
             widgetEnabled = filter.widgetEnabled,
             priority = filter.priority,
+            cooldown = filter.cooldown,
         )
 
         fun toFilter(): Filter {
@@ -125,6 +126,7 @@ class UpsertFilterViewModel(
                 widgetEnabled = widgetEnabled,
                 id = filterId,
                 priority = if (filterId == 0) Int.MAX_VALUE else priority,
+                cooldown = cooldown?.takeIf { it > 0 },
             )
         }
     }
@@ -138,13 +140,7 @@ class UpsertFilterViewModel(
 
     var allPackages by mutableStateOf<List<App>>(emptyList())
 
-    var activeNotifications by mutableStateOf(
-        if (!NotificationListener.isServiceInitialized) emptyList() else
-            NotificationListener.instance
-                .activeNotifications
-                .filter { it.notification.flags and FLAG_GROUP_SUMMARY == 0 }
-                .mapIndexed { i, sbn -> Notification(sbn, id = i) },
-    )
+    var activeNotifications by mutableStateOf(NotificationListener.activeNotifications)
 
     init {
         viewModelScope.launch {
@@ -154,11 +150,7 @@ class UpsertFilterViewModel(
             }
 
             while (true) {
-                activeNotifications =
-                    if (!NotificationListener.isServiceInitialized) emptyList() else
-                        NotificationListener.instance.activeNotifications
-                            .filter { it.notification.flags and FLAG_GROUP_SUMMARY == 0 }
-                            .mapIndexed { i, sbn -> Notification(sbn, id = i) }
+                activeNotifications = NotificationListener.activeNotifications
                 delay(500.milliseconds)
             }
         }
@@ -212,20 +204,66 @@ class UpsertFilterViewModel(
             }
 
             FormPage.ACTION -> {
-                if (values.action is Action.TAP_BUTTON) {
-                    if (values.action.buttonRegex.isBlank()) return FormError.BLANK_FIELDS
+                when (values.action) {
+                    is Action.TAP_BUTTON -> {
+                        if (values.action.buttonRegex.isBlank())
+                            return FormError.BLANK_FIELDS
 
-                    if (!values.action.buttonRegex.isValidRegex()) return FormError.INVALID_BUTTON_REGEX
-                }
+                        if (!values.action.buttonRegex.isValidRegex())
+                            return FormError.INVALID_BUTTON_REGEX
+                    }
 
-                if (values.action is Action.DEBOUNCE && values.app == Any) {
-                    return FormError.CANT_DEBOUNCE_ANY
+                    /**
+                     * 30 minutes to 12 hours
+                     */
+                    is Action.BATCH if values.action.batchLength !in 0.5..12.0 -> return FormError.INVALID_BATCH_LENGTH
+
+                    /**
+                     * One minute to one day
+                     */
+                    is Action.DELAY -> {
+                        if (values.action.delayLength != null && values.action.delayLength !in 1.0..24 * 60.0)
+                            return FormError.INVALID_DELAY_LENGTH
+                    }
+
+                    is Action.DEBOUNCE -> {
+                        if (values.app == Any)
+                            return FormError.CANT_DEBOUNCE_ANY
+
+                        /**
+                         * One minute to one day
+                         */
+                        if (values.action.cooldownLength !in 1.0..24 * 60.0)
+                            return FormError.INVALID_COOLDOWN_LENGTH
+                    }
+
+                    /**
+                     * One second to one minute
+                     */
+                    is Action.ALERT if values.action.alertLifespan !in 1.0..60.0 -> return FormError.INVALID_ALERT_LIFESPAN
+
+                    /**
+                     * One minute to one day
+                     */
+                    is Action.DISTURB if values.action.pauseLength !in 1.0..24 * 60.0 -> return FormError.INVALID_PAUSE_LENGTH
+
+                    /**
+                     * One second to one day
+                     *
+                     * ...well *technically* the minimum is ¹/₁₀₀ minutes instead of 1 second.
+                     * But this is safer decimal-representation-wise, and prevents the edge-case of comparing ¹/₆₀ to ¹/₆₀.
+                     * `DISMISS_STALE`'s `DurationInput` doesn't let users input sub-second value anyway, so it's alright.
+                     */
+                    is Action.DISMISS_STALE if values.action.retentionLength !in 0.01..24 * 60.0 -> return FormError.INVALID_RETENTION_LENGTH
+
+                    else -> {}
                 }
             }
 
             FormPage.SCHEDULE -> {
                 if (!values.schedule.isRangeValid()) return FormError.INVALID_TIME_RANGE
                 if (values.schedule.ranges.values.all { it.isEmpty() }) return FormError.BLANK_FIELDS
+                if (values.cooldown != null && values.cooldown !in 1..<86_400_000L) return FormError.INVALID_FILTER_COOLDOWN_LENGTH
             }
         }
         return null
@@ -294,8 +332,15 @@ enum class FormError {
     INVALID_NOTIFICATION_REGEX,
     INVALID_EXPRESSION,
     INVALID_BUTTON_REGEX,
+    INVALID_BATCH_LENGTH,
+    INVALID_DELAY_LENGTH,
     CANT_DEBOUNCE_ANY,
+    INVALID_COOLDOWN_LENGTH,
+    INVALID_ALERT_LIFESPAN,
+    INVALID_PAUSE_LENGTH,
+    INVALID_RETENTION_LENGTH,
     INVALID_TIME_RANGE,
+    INVALID_FILTER_COOLDOWN_LENGTH,
 }
 
 enum class FormWarning(val description: Int) {

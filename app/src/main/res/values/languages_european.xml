@@ -1,0 +1,7 @@
+<resources>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <string name="language_italian" translatable="false">Italiano</string>
+    <string name="language_portuguese" translatable="false">Português</string>
+    <string name="language_dutch" translatable="false">Nederlands</string>
+</resources>

@@ -19,6 +19,12 @@
         tools:node="remove" />
     <!-- endregion -->
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".NotiFilterApplication"
         android:allowBackup="true"
@@ -38,6 +44,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".crash.CrashReportActivity"
+            android:exported="false"
+            android:process=":crashreport"
+            android:theme="@style/Theme.NotiFilter" />
 
         <receiver
             android:name=".AlarmReceiver"

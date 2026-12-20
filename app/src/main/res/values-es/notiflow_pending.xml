@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_notifications">Notificaciones pendientes</string>
+    <string name="no_pending_notifications">No hay notificaciones pendientes</string>
+    <string name="pending_notification_count">%1$d notificaciones pendientes</string>
+    <string name="pending_filter_by_filter">Filtrar por regla</string>
+    <string name="pending_all_filters">Todas las reglas</string>
+    <string name="pending_android_snoozes_dev">Todas las notificaciones pospuestas de Android (desarrollo)</string>
+    <string name="pending_no_android_snoozes">Android no informa de notificaciones pospuestas</string>
+    <string name="pending_android_tracked">Registrada por NotiFlow</string>
+    <string name="pending_android_untracked">No registrada por NotiFlow</string>
+    <string name="pending_release_planned">Entrega prevista: %1$s</string>
+    <string name="pending_android_status_present">Estado: sigue activa</string>
+    <string name="pending_android_status_missing">Estado: eliminada por Android</string>
+    <string name="pending_release_planned_android_missing">Entrega prevista: %1$s · Ya no consta en Android</string>
+    <string name="pending_release_never">Nunca</string>
+    <string name="pending_help_title">Acerca de las notificaciones pendientes</string>
+    <string name="pending_help_text">Esta lista muestra las notificaciones retenidas por NotiFlow hasta su entrega prevista. Una notificación sigue registrada hasta esa hora aunque Android ya no la muestre como pospuesta, por ejemplo si su aplicación la cancela o sustituye. La hora se recalcula según las reglas activas, sin adelantar el plazo ya confirmado a Android. Una entrada conservada por NotiFlow puede no volver a aparecer si Android la ha eliminado.</string>
+    <string name="open_notification_title">¿Abrir esta notificación?</string>
+    <string name="open_notification_warning">Al abrirla, la aplicación o Android puede marcar el contenido como leído o gestionado y cancelar la notificación. Si está pendiente, esto puede impedir que reaparezca a la hora prevista.</string>
+    <string name="open_notification_warning_history">Vas a abrir el contenido asociado. La aplicación puede marcarlo como leído o gestionado.</string>
+    <string name="open_notification_confirm">Abrir</string>
+    <string name="open_notification_cancel">Cancelar</string>
+</resources>

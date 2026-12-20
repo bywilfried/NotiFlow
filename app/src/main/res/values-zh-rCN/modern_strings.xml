@@ -1,0 +1,6 @@
+<resources>
+    <string name="modern_filter_enabled">已启用</string>
+    <string name="modern_dynamic_colors">动态颜色</string>
+    <string name="modern_dynamic_colors_description">使用 Android 壁纸的颜色。</string>
+    <string name="modern_filter_step">第 %1$d 步，共 %2$d 步</string>
+</resources>

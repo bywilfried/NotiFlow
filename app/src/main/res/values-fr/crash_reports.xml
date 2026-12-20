@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Rapports de crash</string>
+    <string name="crash_reports_description">Lire ou exporter les rapports enregistrés localement</string>
+    <string name="crash_report_notification_title">NotiFlow a rencontré une erreur</string>
+    <string name="crash_report_notification_body">Appuyez pour lire ou exporter le rapport de crash.</string>
+    <string name="crash_report_empty">Aucun rapport de crash enregistré.</string>
+    <string name="crash_report_copy">Copier</string>
+    <string name="crash_report_export">Exporter</string>
+    <string name="crash_report_copied">Rapport copié</string>
+    <string name="crash_report_exported">Rapport exporté</string>
+    <string name="crash_report_export_failed">Impossible d’exporter le rapport</string>
+    <string name="crash_report_read_failed">Impossible de lire le rapport</string>
+    <string name="crash_report_privacy">Les rapports restent sur cet appareil. Vérifiez le rapport avant de le partager : les messages d’erreur peuvent contenir des données personnelles.</string>
+</resources>

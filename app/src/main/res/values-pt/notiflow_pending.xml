@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_notifications">Notificações pendentes</string>
+    <string name="no_pending_notifications">Sem notificações pendentes</string>
+    <string name="pending_notification_count">%1$d notificações pendentes</string>
+    <string name="pending_filter_by_filter">Filtrar por regra</string>
+    <string name="pending_all_filters">Todas as regras</string>
+    <string name="pending_android_snoozes_dev">Todas as notificações adiadas pelo Android (desenvolvimento)</string>
+    <string name="pending_no_android_snoozes">O Android não indica notificações adiadas</string>
+    <string name="pending_android_tracked">Registada pelo NotiFlow</string>
+    <string name="pending_android_untracked">Não registada pelo NotiFlow</string>
+    <string name="pending_release_planned">Entrega prevista: %1$s</string>
+    <string name="pending_android_status_present">Estado: continua ativa</string>
+    <string name="pending_android_status_missing">Estado: removida pelo Android</string>
+    <string name="pending_release_planned_android_missing">Entrega prevista: %1$s · Já não consta no Android</string>
+    <string name="pending_release_never">Nunca</string>
+    <string name="pending_help_title">Sobre as notificações pendentes</string>
+    <string name="pending_help_text">Esta lista mostra as notificações retidas pelo NotiFlow até à entrega prevista. Uma notificação fica registada até essa hora mesmo que o Android já não a indique como adiada, por exemplo se a aplicação a cancelar ou substituir. A hora é recalculada pelas regras ativas, sem antecipar o prazo já definido no Android. Uma entrada removida pelo Android pode não voltar a aparecer.</string>
+    <string name="open_notification_title">Abrir esta notificação?</string>
+    <string name="open_notification_warning">Ao abrir, a aplicação ou o Android pode marcar o conteúdo como lido ou tratado e cancelar a notificação, impedindo que reapareça à hora prevista.</string>
+    <string name="open_notification_warning_history">Vai abrir o conteúdo associado. A aplicação pode considerá-lo lido ou tratado.</string>
+    <string name="open_notification_confirm">Abrir</string>
+    <string name="open_notification_cancel">Cancelar</string>
+</resources>

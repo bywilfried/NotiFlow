@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_all_notifications">Tutte le notifiche</string>
+    <string name="match_search_notification">Cerca un termine nella notifica</string>
+    <string name="match_advanced_expression">Espressione avanzata</string>
+    <string name="search_all_fields">Tutti i campi elencati</string>
+    <string name="search_all_fields_hint">Cerca in titolo, contenuto, sottotesto, testo esteso, riepilogo, righe, titolo conversazione e canale.</string>
+    <string name="search_individual_fields">Oppure scegli i singoli campi</string>
+    <string name="search_required">Obbligatorio</string>
+    <string name="search_required_hint">I campi obbligatori devono corrispondere. Gli altri sono combinati con OR.</string>
+    <string name="search_term">Termine o espressione regolare</string>
+    <string name="notification_field_title">Titolo</string>
+    <string name="notification_field_content">Contenuto</string>
+    <string name="notification_field_subtext">Sottotesto</string>
+    <string name="notification_field_big_text">Testo esteso</string>
+    <string name="notification_field_summary">Riepilogo</string>
+    <string name="notification_field_text_lines">Righe di testo</string>
+    <string name="notification_field_conversation">Titolo conversazione</string>
+    <string name="notification_field_channel">Canale di notifica</string>
+</resources>

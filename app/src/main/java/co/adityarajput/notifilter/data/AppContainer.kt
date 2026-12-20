@@ -17,10 +17,8 @@ class AppContainer(private val context: Context) {
     suspend fun export() =
         Json.encodeToString<List<Filter>>(repository.filters().first())
 
-    suspend fun import(json: String) {
-        repository.deleteFilters()
-        repository.upsert(*Json.decodeFromString<Array<Filter>>(json))
-    }
+    suspend fun import(json: String) =
+        repository.deleteAndCreateFilters(*Json.decodeFromString<Array<Filter>>(json))
 
     fun seedDemoData() {
         runBlocking {
@@ -56,7 +54,7 @@ class AppContainer(private val context: Context) {
                     Filter(
                         App("Gmail", "com.google.android.gm"),
                         "[Nn]ewsletter",
-                        Action.BATCH(3),
+                        Action.BATCH(3.0),
                         RegexTarget.OR,
                         widgetEnabled = true,
                         hits = 1,
@@ -77,7 +75,7 @@ class AppContainer(private val context: Context) {
                     Filter(
                         App("WhatsApp", "com.whatsapp"),
                         "Photo",
-                        Action.DEBOUNCE(1),
+                        Action.DEBOUNCE(1.0),
                         RegexTarget.CONTENT,
                         historyEnabled = false,
                     ),
@@ -92,7 +90,7 @@ class AppContainer(private val context: Context) {
                     Filter(
                         App("F-Droid", "org.fdroid"),
                         "Update available",
-                        Action.ALERT,
+                        Action.ALERT(2.0),
                         RegexTarget.AND,
                         "NotiFilter|Alarmetrics|FileFlow",
                         historyEnabled = false,
@@ -100,14 +98,14 @@ class AppContainer(private val context: Context) {
                     Filter(
                         Any,
                         "urgent",
-                        Action.DISTURB(5),
+                        Action.DISTURB(5.0),
                         RegexTarget.OR,
                         historyEnabled = false,
                     ),
                     Filter(
                         App("Twitch", "tv.twitch.android.app"),
                         "live",
-                        Action.DISMISS_STALE(60),
+                        Action.DISMISS_STALE(60.0),
                         RegexTarget.OR,
                         historyEnabled = false,
                     ),
@@ -116,6 +114,13 @@ class AppContainer(private val context: Context) {
                         """titleMatches("approved your pull request")""",
                         Action.REPLACE("PR approved", $$"${content}"),
                         RegexTarget.EXPRESSION,
+                        historyEnabled = false,
+                    ),
+                    Filter(
+                        App("MinCal", "co.adityarajput.mincal"),
+                        ".+",
+                        Action.READ($$"Event Reminder: ${title}"),
+                        RegexTarget.TITLE,
                         historyEnabled = false,
                     ),
                 )
