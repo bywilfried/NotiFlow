@@ -6,4 +6,7 @@
         <item quantity="one">%1$d time range</item>
         <item quantity="other">%1$d time ranges</item>
     </plurals>
+    <string name="weekly_timeline_title">Weekly overview</string>
+    <string name="weekly_timeline_active">Active periods</string>
+    <string name="weekly_timeline_inactive">Outside schedule</string>
 </resources>
