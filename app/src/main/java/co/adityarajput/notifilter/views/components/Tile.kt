@@ -3,6 +3,7 @@ package co.adityarajput.notifilter.views.components
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -34,44 +35,57 @@ fun Tile(
     status: String? = null,
     statusEnabled: Boolean = true,
 ) {
+    val compact = status != null
     Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (compact) 3.dp else 4.dp)
             .animateContentSize(tween(300, easing = LinearOutSlowInEasing))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick ?: onClick),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         shape = MaterialTheme.shapes.medium,
     ) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.fillMaxWidth().padding(if (compact) 10.dp else 14.dp), Arrangement.spacedBy(if (compact) 4.dp else 8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp)) {
                 if (leadingIcon != null) leadingIcon()
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (compact) 1.dp else 3.dp)) {
                     Text(leading, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (trailing != null) Text(trailing, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (headerAction != null) headerAction()
             }
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            if (dividerBetweenTitleAndContent) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            if (dividerBetweenTitleAndContent && !compact) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             if (status != null) {
-                Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color = if (statusEnabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
-                    contentColor = if (statusEnabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(status, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium)
+                    Surface(
+                        shape = MaterialTheme.shapes.small,
+                        color = if (statusEnabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = if (statusEnabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    ) {
+                        Text(status, Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelMedium)
+                    }
+                    Text(content, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 }
+            } else {
+                Text(content, style = MaterialTheme.typography.bodyMedium)
             }
-            Text(content, style = MaterialTheme.typography.bodyMedium)
             if (!preContent.isNullOrEmpty()) Text(preContent, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (prominentStatus != null) {
                 val statusColor = prominentStatusColor ?: MaterialTheme.colorScheme.primary
-                Surface(shape = MaterialTheme.shapes.small, color = statusColor.copy(alpha = 0.10f)) {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = if (compact) MaterialTheme.colorScheme.primaryContainer else statusColor.copy(alpha = 0.10f),
+                ) {
                     Text(
                         prominentStatus,
-                        Modifier.then(if (onProminentStatusClick != null) Modifier.clickable(onClick = onProminentStatusClick).heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically) else Modifier)
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        Modifier.then(if (onProminentStatusClick != null) Modifier.clickable(onClick = onProminentStatusClick).heightIn(min = if (compact) 40.dp else 48.dp).wrapContentHeight(Alignment.CenterVertically) else Modifier)
+                            .padding(horizontal = if (compact) 10.dp else 12.dp, vertical = if (compact) 4.dp else 10.dp),
                         style = MaterialTheme.typography.labelLarge,
-                        color = statusColor,
+                        color = if (compact) MaterialTheme.colorScheme.onPrimaryContainer else statusColor,
                     )
                 }
             }
