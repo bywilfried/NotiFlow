@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.net.toUri
 import co.adityarajput.notifilter.BuildConfig
+import co.adityarajput.notifilter.crash.CrashReportActivity
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.AppContainer
 import co.adityarajput.notifilter.services.NotificationListener
@@ -352,6 +353,18 @@ fun SettingsScreen(
                                 stringResource(R.string.copy_logs),
                                 fontWeight = FontWeight.Medium,
                             )
+                        }
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable { context.startActivity(Intent(context, CrashReportActivity::class.java)) },
+                            Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+                        ) {
+                            Icon(painterResource(R.drawable.list_alt), stringResource(R.string.crash_reports_title))
+                            Column {
+                                Text(stringResource(R.string.crash_reports_title), fontWeight = FontWeight.Medium)
+                                Text(stringResource(R.string.crash_reports_description), style = MaterialTheme.typography.bodySmall)
+                            }
                         }
                         Row(
                             Modifier

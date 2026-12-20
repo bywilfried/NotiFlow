@@ -45,6 +45,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".crash.CrashReportActivity"
+            android:exported="false"
+            android:process=":crashreport"
+            android:theme="@style/Theme.NotiFilter" />
+
         <receiver
             android:name=".AlarmReceiver"
             android:exported="false">

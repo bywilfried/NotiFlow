@@ -120,8 +120,6 @@ dependencies {
     implementation(libs.androidx.glance.material3)
     implementation(libs.aboutlibraries.compose)
     implementation(libs.jemoji)
-    implementation(libs.acra.dialog)
-    implementation(libs.acra.mail)
     implementation(project(":evaluator"))
 
     testImplementation(kotlin("test"))

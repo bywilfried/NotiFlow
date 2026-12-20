@@ -15,7 +15,6 @@ composeMaterial = "1.6.1"
 glance = "1.2.0-rc01"
 ksp = "2.3.4"
 jemoji = "1.7.6"
-acra = "5.13.1"
 betterParse = "0.4.4"
 
 [libraries]
@@ -43,8 +42,6 @@ androidx-glance-appwidget-preview = { group = "androidx.glance", name = "glance-
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 aboutlibraries-compose = { group = "com.mikepenz", name = "aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
 jemoji = { group = "net.fellbaum", name = "jemoji", version.ref = "jemoji" }
-acra-dialog = { group = "ch.acra", name = "acra-dialog", version.ref = "acra" }
-acra-mail = { group = "ch.acra", name = "acra-mail", version.ref = "acra" }
 better-parse = { module = "com.github.h0tk3y.betterParse:better-parse", version.ref = "betterParse" }
 
 [plugins]

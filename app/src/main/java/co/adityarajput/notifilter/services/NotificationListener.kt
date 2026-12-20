@@ -15,6 +15,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.core.app.NotificationCompat
 import co.adityarajput.notifilter.Constants
+import co.adityarajput.notifilter.crash.CrashReports
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.AppContainer
 import co.adityarajput.notifilter.data.Cache
@@ -197,8 +198,13 @@ class NotificationListener : NotificationListenerService() {
         runCatching { super.activeNotifications?.toList().orEmpty() }
             .onFailure { Logger.e("NotificationListener", "Failed to read active notifications", it) }
             .getOrDefault(emptyList())
+            .filterNot { isCrashReport(it) }
+
+    private fun isCrashReport(sbn: StatusBarNotification): Boolean =
+        sbn.packageName == packageName && sbn.notification.channelId == CrashReports.CHANNEL_ID
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
+        if (isCrashReport(sbn)) return
         if (sbn.notification.flags and FLAG_GROUP_SUMMARY != 0) {
             Logger.d(
                 "NotificationListener",

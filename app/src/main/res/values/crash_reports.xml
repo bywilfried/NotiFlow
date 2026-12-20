@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Crash reports</string>
+    <string name="crash_reports_description">Read or export locally saved crash reports</string>
+    <string name="crash_report_notification_title">NotiFlow crashed</string>
+    <string name="crash_report_notification_body">Tap to read or export the crash report.</string>
+    <string name="crash_report_empty">No crash reports saved.</string>
+    <string name="crash_report_copy">Copy</string>
+    <string name="crash_report_export">Export</string>
+    <string name="crash_report_copied">Report copied</string>
+    <string name="crash_report_exported">Report exported</string>
+    <string name="crash_report_export_failed">Unable to export report</string>
+    <string name="crash_report_read_failed">Unable to read report</string>
+    <string name="crash_report_privacy">Reports stay on this device. Review the report before sharing: exception messages may contain personal data.</string>
+</resources>
