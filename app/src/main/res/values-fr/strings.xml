@@ -22,7 +22,6 @@
     <string name="any_app">Toutes les applications</string>
     <string name="history_disabled">historique désactivé</string>
     <string name="filter_disabled">filtre désactivé</string>
-    <string name="adjust_priorities">Modifier les priorités</string>
     <string name="move_up">Monter</string>
     <string name="move_down">Descendre</string>
     <string name="configure_notifications">Configurer les notifications</string>
@@ -110,7 +109,6 @@
     <string name="tap_button_long">Appuyer sur un bouton</string>
     <string name="button_pattern">Motif du bouton</string>
     <string name="batch_long">Regrouper les notifications</string>
-    <string name="batch_frequency">Toutes les %1$s heure(s)</string>
     <string name="delay_long">Retarder les notifications</string>
     <string name="delay_while_active">Tant que le filtre est actif</string>
     <string name="delay_for">Pendant une durée définie</string>
