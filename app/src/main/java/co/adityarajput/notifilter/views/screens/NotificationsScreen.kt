@@ -45,7 +45,7 @@ fun NotificationsScreen(goBack: () -> Unit, viewModel: NotificationsViewModel = 
             else LazyColumn(Modifier.padding(dimensionResource(R.dimen.padding_small)).fillMaxSize()) {
                 items(shown, { it.id }) { n ->
                     val intents = Cache.intents[n.data.hashCode()]
-                    Tile(n.title, n.content, n.appNameFrom(viewModel.allPackages).getFirst(30), n.timestamp.toDelta(), null, { toOpen = n }, { viewModel.delete(n) }, { intents?.actions?.forEach { (title, intent) -> Text(title, Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)).padding(top = dimensionResource(R.dimen.padding_small)).weight(1f).clickable { intent?.send() }, style = MaterialTheme.typography.titleSmall.copy(color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)) } }, true)
+                    Tile(n.title, n.content, n.appNameFrom(viewModel.allPackages).getFirst(30), epochToReadableDelta(context, n.timestamp), null, { toOpen = n }, { viewModel.delete(n) }, { intents?.actions?.forEach { (title, intent) -> Text(title, Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small)).padding(top = dimensionResource(R.dimen.padding_small)).weight(1f).clickable { intent?.send() }, style = MaterialTheme.typography.titleSmall.copy(color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)) } }, true)
                 }
             }
         }

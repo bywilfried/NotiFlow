@@ -15,7 +15,7 @@
     <string name="delay_by_short">retarder les notifications de %1$s</string>
     <string name="debounce_short">temporiser pendant %1$s</string>
     <string name="mute_short">mettre la notification en sourdine</string>
-    <string name="alert_short">jouer une alerte</string>
+    <string name="alert_short">jouer une alerte pendant %1$s</string>
     <string name="disturb_short">désactiver Ne pas déranger pendant %1$s</string>
     <string name="dismiss_stale_short">rejeter après %1$s</string>
     <string name="replace_short">remplacer par %1$s | %2$s</string>
@@ -52,7 +52,7 @@
     <string name="explain_disabling_battery_optimization">Empêche Android de restreindre l’application</string>
     <string name="run_in_foreground">Exécuter au premier plan</string>
     <string name="explain_running_in_foreground">Place le service principal d’écoute au premier plan</string>
-    <string name="settings_section_2">Transfert de données</string>
+    <string name="settings_section_2">Apparence</string>
     <string name="import_filters">Importer des filtres</string>
     <string name="import_warning">Remplace vos filtres actuels</string>
     <string name="import_success">Filtres importés avec succès</string>
@@ -114,19 +114,19 @@
     <string name="delay_long">Retarder les notifications</string>
     <string name="delay_while_active">Tant que le filtre est actif</string>
     <string name="delay_for">Pendant une durée définie</string>
-    <string name="delay_length">Retarder de %1$s min</string>
+    <string name="delay_length">Retarder les notifications de</string>
     <string name="debounce_long">Temporiser les notifications</string>
-    <string name="cooldown_length">Temporisation de %1$s min</string>
+    <string name="cooldown_length">Temporiser pendant</string>
     <string name="explain_debounce">Les notifications envoyées rapidement à la suite seront mises en sourdine.</string>
     <string name="cant_debounce_any">La temporisation ne peut pas être utilisée en ciblant toutes les applications</string>
     <string name="mute_long">Mettre les notifications en sourdine</string>
     <string name="alert_long">Jouer une alerte</string>
     <string name="alert_notifications_description">NotiFilter envoie de brèves notifications pour jouer les alertes.</string>
     <string name="disturb_long">Désactiver « Ne pas déranger »</string>
-    <string name="pause_length">Réactiver après %1$s min</string>
+    <string name="pause_length">Réactiver Ne pas déranger après</string>
     <string name="notification_policy_permission_description">NotiFilter nécessite l’accès à la politique de notifications pour modifier le mode Ne pas déranger.</string>
     <string name="dismiss_stale_long">Supprimer les notifications obsolètes</string>
-    <string name="retention_length">Rejeter après %1$s min</string>
+    <string name="retention_length">Supprimer après</string>
     <string name="exact_alarm_permission_description">NotiFilter doit être exempté de l’optimisation de la batterie pour effectuer les rejets différés.</string>
     <string name="replace_long">Remplacer par une notification personnalisée</string>
     <string name="title_template">Modèle de titre</string>
@@ -191,7 +191,7 @@
     <string name="alttext_info">Informations</string>
 
     <!-- system -->
-    <string name="foreground_notification_content">NotiFilter est en cours d’exécution</string>
+    <string name="foreground_notification_content">NotiFlow est en cours d’exécution</string>
     <!-- HelpScreen -->
     <string name="help">Aide</string>
     <string name="help_settings_description">Guide d’utilisation de NotiFlow</string>
@@ -222,4 +222,46 @@
     <string name="help_examples_body">Pour reporter les e-mails professionnels pendant la nuit : choisissez l’application de messagerie, ciblez toutes ses notifications ou les champs utiles, choisissez Retarder tant que le filtre est actif puis ajoutez vos plages du soir et de la nuit. Pour cibler un compte ou une conversation : utilisez les champs exposés par l’application, notamment le canal ou le titre de conversation, et créez une recherche par champ. Pour calmer des rafales sans masquer les notifications : utilisez Temporiser ou Mettre en sourdine plutôt que Rejeter.</string>
     <string name="help_privacy_title">Confidentialité</string>
     <string name="help_privacy_body">Le filtrage est effectué localement sur l’appareil. L’accès aux notifications pouvant exposer des textes sensibles, accordez-le uniquement aux applications auxquelles vous faites confiance. La configuration des filtres, les traces d’attente et l’historique de NotiFlow sont stockés localement par l’application.</string>
+    <string name="filter_actions">Actions</string>
+    <string name="read_short">lire à voix haute « %1$s »</string>
+    <string name="read_long">Lire le contenu à voix haute</string>
+    <string name="rearrange_filters">Réorganiser les filtres</string>
+    <string name="execute_filter_manually">Exécuter le filtre manuellement</string>
+    <string name="settings_section_3">Transfert de données</string>
+    <string name="app_theme">Thème</string>
+    <string name="light">Clair</string>
+    <string name="system">Système</string>
+    <string name="dark">Sombre</string>
+    <string name="language">Langue</string>
+    <string name="opens_app_language_settings">Ouvre les paramètres de langue Android</string>
+    <string name="import_failure">Impossible d’importer les filtres</string>
+    <string name="batch_length">Regrouper les notifications toutes les</string>
+    <string name="invalid_batch_length">La durée doit être comprise entre 30 minutes et 12 heures</string>
+    <string name="value_must_be_between_one_min_and_one_day">La durée doit être comprise entre 1 minute et 1 jour</string>
+    <string name="alert_lifespan">Supprimer l’alerte après</string>
+    <string name="invalid_alert_lifespan">La durée doit être comprise entre 1 seconde et 1 minute</string>
+    <string name="invalid_retention_length">La durée doit être comprise entre 1 seconde et 1 jour</string>
+    <string name="speech_template">Modèle de lecture vocale</string>
+    <string name="test_tts">Tester la synthèse vocale</string>
+    <string name="test_tts_sentence">Bonjour, ceci est un test de synthèse vocale.</string>
+    <string name="tts_not_available">La synthèse vocale n’est pas disponible pour cette langue.</string>
+    <string name="tts_not_initialized">La synthèse vocale n’est pas initialisée. Réessayez plus tard.</string>
+    <string name="filter_cooldown">Temporisation du filtre</string>
+    <string name="filter_cooldown_length">Durée de temporisation</string>
+    <string name="arrow_drop_down">Afficher les unités</string>
+    <string name="invalid_filter_cooldown_length">La temporisation doit être comprise entre 1 seconde et 1 jour</string>
+    <string name="thousand_plus_days_ago">Il y a plus de 1 000 jours</string>
+    <string name="_ago">il y a %1$s</string>
+    <string name="just_now">à l’instant</string>
+    <string name="alttext_open_in_new">Ouvrir</string>
+    <string name="app_crashed">Erreur de l’application</string>
+    <string name="acra_dialog_text">NotiFlow a rencontré une erreur inattendue. Vous pouvez envoyer un rapport aux développeurs.</string>
+    <string name="comments_prompt">Vos commentaires :</string>
+    <string name="send_email">Envoyer par e-mail</string>
+    <string name="alert_channel_name">Alertes NotiFlow</string>
+    <string name="alert_channel_description">Requis pour les alertes</string>
+    <string name="replace_channel_description">Requis pour les notifications de remplacement</string>
+    <string name="replace_channel_name">Notifications de remplacement du filtre #%1$d</string>
+    <string name="foreground_channel_name">Service de premier plan NotiFlow</string>
+    <string name="foreground_channel_description">Requis pour le service de premier plan</string>
 </resources>

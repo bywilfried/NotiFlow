@@ -21,6 +21,9 @@ import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.utils.LANGUAGE_ENGLISH
 import co.adityarajput.notifilter.utils.LANGUAGE_FRENCH
 import co.adityarajput.notifilter.utils.LANGUAGE_SYSTEM
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_CN
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_HK
+import co.adityarajput.notifilter.utils.LANGUAGE_CHINESE_TW
 import co.adityarajput.notifilter.utils.appLanguage
 import co.adityarajput.notifilter.utils.setAppLanguage
 
@@ -33,6 +36,9 @@ fun LanguageSettingsCard() {
         LANGUAGE_SYSTEM to R.string.language_system,
         LANGUAGE_ENGLISH to R.string.language_english,
         LANGUAGE_FRENCH to R.string.language_french,
+        LANGUAGE_CHINESE_CN to R.string.language_chinese_cn,
+        LANGUAGE_CHINESE_HK to R.string.language_chinese_hk,
+        LANGUAGE_CHINESE_TW to R.string.language_chinese_tw,
     )
     val selectedLabel = languages.firstOrNull { it.first == selectedLanguage }?.second
         ?: R.string.language_system

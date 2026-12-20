@@ -1,5 +1,6 @@
 package co.adityarajput.notifilter.views.screens
 
+import android.widget.Toast
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.animation.AnimatedVisibility
@@ -12,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -28,6 +30,9 @@ import co.adityarajput.notifilter.viewmodels.FormError
 import co.adityarajput.notifilter.viewmodels.FormPage
 import co.adityarajput.notifilter.viewmodels.UpsertFilterViewModel
 import co.adityarajput.notifilter.views.components.ErrorText
+import co.adityarajput.notifilter.views.components.DurationInput
+import kotlinx.coroutines.launch
+import java.util.concurrent.TimeUnit
 
 private val permissions = listOf(
     Permission.ACCESSIBILITY_SERVICE,
@@ -39,6 +44,7 @@ private val permissions = listOf(
 @Composable
 fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
     val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val handler = remember { Handler(Looper.getMainLooper()) }
     var hasPermissions by remember { mutableStateOf(context.isGranted(permissions)) }
     val hasPinnedLogWidget by produceState(initialValue = false) {
@@ -139,17 +145,19 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             }
         }
         AnimatedVisibility(it is Action.BATCH && viewModel.state.values.action is Action.BATCH) {
-            IntegerInput(
-                (viewModel.state.values.action as? Action.BATCH)?.batchLength ?: 3,
-                1,
-                12,
-                R.string.batch_frequency,
-            ) { value ->
-                viewModel.updateForm(
-                    viewModel.state.page,
-                    viewModel.state.values.copy(action = Action.BATCH(value)),
-                )
-            }
+            DurationInput(
+                (viewModel.state.values.action as? Action.BATCH)?.batchLength ?: 3.0,
+                TimeUnit.HOURS,
+                { value ->
+                    viewModel.updateForm(
+                        viewModel.state.page,
+                        viewModel.state.values.copy(action = Action.BATCH(value)),
+                    )
+                },
+                stringResource(R.string.batch_length),
+                viewModel.state.error == FormError.INVALID_BATCH_LENGTH,
+                R.string.invalid_batch_length,
+            )
         }
         AnimatedVisibility(it is Action.DELAY && viewModel.state.values.action is Action.DELAY) {
             Column(
@@ -188,7 +196,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                         .selectable(useDelayFor) {
                             viewModel.updateForm(
                                 viewModel.state.page,
-                                viewModel.state.values.copy(action = Action.DELAY(5)),
+                                viewModel.state.values.copy(action = Action.DELAY(5.0)),
                             )
                         },
                     verticalAlignment = Alignment.CenterVertically,
@@ -204,15 +212,19 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                         fontWeight = FontWeight.Normal,
                     )
                 }
-                IntegerInput(
-                    (viewModel.state.values.action as? Action.DELAY)?.delayLength ?: 5,
-                    1,
-                    30,
-                    R.string.delay_length,
-                ) { value ->
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(action = Action.DELAY(value)),
+                AnimatedVisibility(useDelayFor) {
+                    DurationInput(
+                        (viewModel.state.values.action as? Action.DELAY)?.delayLength ?: 5.0,
+                        TimeUnit.MINUTES,
+                        { value ->
+                            viewModel.updateForm(
+                                viewModel.state.page,
+                                viewModel.state.values.copy(action = Action.DELAY(value)),
+                            )
+                        },
+                        stringResource(R.string.delay_length),
+                        viewModel.state.error == FormError.INVALID_DELAY_LENGTH,
+                        R.string.value_must_be_between_one_min_and_one_day,
                     )
                 }
             }
@@ -222,17 +234,19 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                 Modifier.fillMaxWidth(),
                 Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
             ) {
-                IntegerInput(
-                    (viewModel.state.values.action as? Action.DEBOUNCE)?.cooldownLength ?: 2,
-                    1,
-                    30,
-                    R.string.cooldown_length,
-                ) { value ->
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(action = Action.DEBOUNCE(value)),
-                    )
-                }
+                DurationInput(
+                    (viewModel.state.values.action as? Action.DEBOUNCE)?.cooldownLength ?: 2.0,
+                    TimeUnit.MINUTES,
+                    { value ->
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.DEBOUNCE(value)),
+                        )
+                    },
+                    stringResource(R.string.cooldown_length),
+                    viewModel.state.error == FormError.INVALID_COOLDOWN_LENGTH,
+                    R.string.value_must_be_between_one_min_and_one_day,
+                )
                 Text(
                     stringResource(R.string.explain_debounce),
                     style = MaterialTheme.typography.labelLarge,
@@ -241,28 +255,40 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                 if (viewModel.state.error == FormError.CANT_DEBOUNCE_ANY) ErrorText(R.string.cant_debounce_any)
             }
         }
-        AnimatedVisibility(
-            it is Action.ALERT
-                    && viewModel.state.values.action is Action.ALERT
-                    && !hasPermissions.getValue(Permission.POST_NOTIFICATIONS),
-        ) {
+        AnimatedVisibility(it is Action.ALERT && viewModel.state.values.action is Action.ALERT) {
             Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(start = dimensionResource(R.dimen.padding_medium)),
                 Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
             ) {
-                ErrorText(R.string.alert_notifications_description)
-                Button(
-                    { context.request(Permission.POST_NOTIFICATIONS) },
-                    Modifier.align(Alignment.CenterHorizontally),
-                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
-                ) {
-                    Text(
-                        stringResource(R.string.grant_permission),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Normal,
-                    )
+                DurationInput(
+                    (viewModel.state.values.action as? Action.ALERT)?.alertLifespan ?: 2.0,
+                    TimeUnit.SECONDS,
+                    { value ->
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.ALERT(value)),
+                        )
+                    },
+                    stringResource(R.string.alert_lifespan),
+                    viewModel.state.error == FormError.INVALID_ALERT_LIFESPAN,
+                    R.string.invalid_alert_lifespan,
+                    units = listOf(TimeUnit.SECONDS, TimeUnit.MINUTES),
+                )
+                if (!hasPermissions.getValue(Permission.POST_NOTIFICATIONS)) {
+                    ErrorText(R.string.alert_notifications_description)
+                    Button(
+                        { context.request(Permission.POST_NOTIFICATIONS) },
+                        Modifier.align(Alignment.CenterHorizontally),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                    ) {
+                        Text(
+                            stringResource(R.string.grant_permission),
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Normal,
+                        )
+                    }
                 }
             }
         }
@@ -271,21 +297,25 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                 Modifier.fillMaxWidth(),
                 Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
             ) {
-                IntegerInput(
-                    (viewModel.state.values.action as? Action.DISTURB)?.pauseLength ?: 5,
-                    1,
-                    30,
-                    R.string.pause_length,
-                ) { value ->
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(action = Action.DISTURB(value)),
-                    )
-                }
+                DurationInput(
+                    (viewModel.state.values.action as? Action.DISTURB)?.pauseLength ?: 5.0,
+                    TimeUnit.MINUTES,
+                    { value ->
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.DISTURB(value)),
+                        )
+                    },
+                    stringResource(R.string.pause_length),
+                    viewModel.state.error == FormError.INVALID_PAUSE_LENGTH,
+                    R.string.value_must_be_between_one_min_and_one_day,
+                )
                 if (!hasPermissions.getValue(Permission.NOTIFICATION_POLICY)) {
                     ErrorText(R.string.notification_policy_permission_description)
                     Button(
-                        { context.request(Permission.NOTIFICATION_POLICY) },
+                        {
+                            context.request(Permission.NOTIFICATION_POLICY)
+                        },
                         Modifier.align(Alignment.CenterHorizontally),
                         colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
                     ) {
@@ -303,20 +333,20 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                 Modifier.fillMaxWidth(),
                 Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
             ) {
-                IntegerInput(
-                    (viewModel.state.values.action as? Action.DISMISS_STALE)?.retentionLength ?: 15,
-                    5,
-                    300,
-                    R.string.retention_length,
-                    5,
-                    30,
-                    3,
-                ) { value ->
-                    viewModel.updateForm(
-                        viewModel.state.page,
-                        viewModel.state.values.copy(action = Action.DISMISS_STALE(value)),
-                    )
-                }
+                DurationInput(
+                    (viewModel.state.values.action as? Action.DISMISS_STALE)?.retentionLength
+                        ?: 15.0,
+                    TimeUnit.MINUTES,
+                    { value ->
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = Action.DISMISS_STALE(value)),
+                        )
+                    },
+                    stringResource(R.string.retention_length),
+                    viewModel.state.error == FormError.INVALID_RETENTION_LENGTH,
+                    R.string.invalid_retention_length,
+                )
                 if (!hasPermissions.getValue(Permission.SCHEDULE_EXACT_ALARM)) {
                     ErrorText(R.string.exact_alarm_permission_description)
                     Button(
@@ -398,6 +428,79 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                             fontWeight = FontWeight.Normal,
                         )
                     }
+                }
+            }
+        }
+        AnimatedVisibility(it is Action.READ && viewModel.state.values.action is Action.READ) {
+            val action = (viewModel.state.values.action as? Action.READ)
+                ?: Action.READ($$"${title}: ${content}")
+            Column(
+                Modifier.fillMaxWidth(),
+                Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium)),
+            ) {
+                OutlinedTextField(
+                    action.speechTemplate,
+                    { value ->
+                        viewModel.updateForm(
+                            viewModel.state.page,
+                            viewModel.state.values.copy(action = action.copy(speechTemplate = value)),
+                        )
+                    },
+                    Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.speech_template)) },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    ),
+                )
+                Text(
+                    AnnotatedString.fromHtml(
+                        stringResource(R.string.notification_template_advice),
+                        TextLinkStyles(
+                            SpanStyle(
+                                MaterialTheme.colorScheme.primary,
+                                textDecoration = TextDecoration.Underline,
+                            ),
+                        ),
+                    ),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Normal,
+                )
+                val testTtsSentence = stringResource(R.string.test_tts_sentence)
+                val ttsNotAvailable = stringResource(R.string.tts_not_available)
+                val ttsNotInitialized = stringResource(R.string.tts_not_initialized)
+                Button(
+                    {
+                        coroutineScope.launch {
+                            TextToSpeech.initialize(context)
+
+                            if (TextToSpeech.available) {
+                                TextToSpeech.speak(testTtsSentence, 0)
+                            } else if (TextToSpeech.ready) {
+                                Toast.makeText(
+                                    context,
+                                    ttsNotAvailable,
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                                TextToSpeech.openInstallationScreen(context)
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    ttsNotInitialized,
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            }
+                        }
+                    },
+                    Modifier.align(Alignment.CenterHorizontally),
+                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                ) {
+                    Text(
+                        stringResource(R.string.test_tts),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Normal,
+                    )
                 }
             }
         }

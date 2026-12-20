@@ -1,6 +1,9 @@
 package co.adityarajput.notifilter.views.screens
 
 import android.app.TimePickerDialog
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -24,6 +27,7 @@ import co.adityarajput.notifilter.data.models.TimeRange
 import co.adityarajput.notifilter.viewmodels.FormError
 import co.adityarajput.notifilter.viewmodels.UpsertFilterViewModel
 import co.adityarajput.notifilter.views.components.ErrorText
+import co.adityarajput.notifilter.views.components.DurationInput
 import java.util.Locale
 
 @Composable
@@ -295,6 +299,40 @@ fun SchedulePage(viewModel: UpsertFilterViewModel) {
             stringResource(R.string.delay_action_reminder),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Normal,
+        )
+    }
+
+    var showCooldownInput by remember { mutableStateOf(viewModel.state.values.cooldown != null) }
+    Row(
+        Modifier.toggleable(showCooldownInput) {
+            showCooldownInput = it
+            viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(cooldown = if (it) 60_000L else null),
+                )
+        },
+        Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+        Alignment.CenterVertically,
+    ) {
+        Checkbox(showCooldownInput, null)
+        Text(
+            stringResource(R.string.filter_cooldown),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Normal,
+        )
+    }
+    AnimatedVisibility(showCooldownInput) {
+        DurationInput(
+            viewModel.state.values.cooldown ?: 0,
+            {
+                viewModel.updateForm(
+                    viewModel.state.page,
+                    viewModel.state.values.copy(cooldown = it),
+                )
+            },
+            stringResource(R.string.filter_cooldown_length),
+            viewModel.state.error == FormError.INVALID_FILTER_COOLDOWN_LENGTH,
+            R.string.invalid_filter_cooldown_length,
         )
     }
 }

@@ -12,6 +12,9 @@ import java.util.Locale
 const val LANGUAGE_SYSTEM = ""
 const val LANGUAGE_ENGLISH = "en"
 const val LANGUAGE_FRENCH = "fr"
+const val LANGUAGE_CHINESE_CN = "zh-CN"
+const val LANGUAGE_CHINESE_HK = "zh-HK"
+const val LANGUAGE_CHINESE_TW = "zh-TW"
 
 fun Context.appLanguage(): String =
     getSharedPreferences(SETTINGS, Context.MODE_PRIVATE)

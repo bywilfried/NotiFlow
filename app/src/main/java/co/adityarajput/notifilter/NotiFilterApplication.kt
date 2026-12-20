@@ -2,6 +2,7 @@ package co.adityarajput.notifilter
 
 import android.app.Application
 import co.adityarajput.notifilter.data.AppContainer
+import co.adityarajput.notifilter.services.Preferences
 import co.adityarajput.notifilter.utils.setWidgetPreviews
 import co.adityarajput.notifilter.utils.subscribeWidgetsToFlows
 import kotlinx.coroutines.CoroutineScope
@@ -30,17 +31,18 @@ class NotiFilterApplication : Application() {
             mailSender {
                 mailTo = Constants.CRASH_REPORT_EMAIL
                 subject = "NotiFilter Crash Report"
-                additionalSharedPreferences = listOf(Constants.STATE, Constants.SETTINGS)
+                additionalSharedPreferences = listOf(Preferences.STATE, Preferences.SETTINGS)
             }
 
             dialog {
-                title = "App Crashed"
-                text =
-                    "NotiFilter has encountered an unexpected error and crashed. Please report this incident to the developers using the following form."
-                commentPrompt = "Your comments:"
-                positiveButtonText = "Send email"
+                title = getString(R.string.app_crashed)
+                text = getString(R.string.acra_dialog_text)
+                commentPrompt = getString(R.string.comments_prompt)
+                positiveButtonText = getString(R.string.send_email)
             }
         }
+
+        Preferences.init(this)
 
         container = AppContainer(this)
 

@@ -21,8 +21,8 @@ android {
         applicationId = "com.bywilfried.notiflow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 35
-        versionName = "4.14.0"
+        versionCode = 40
+        versionName = "4.17.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -92,6 +92,9 @@ android {
     ksp {
         arg("room.schemaLocation", "$projectDir/schemas")
     }
+    androidResources {
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {
@@ -122,7 +125,6 @@ dependencies {
     testImplementation(kotlin("test"))
 
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.glance.preview)

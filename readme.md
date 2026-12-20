@@ -12,7 +12,7 @@ NotiFlow is a free and open-source Android application that lets you create rule
 
 Instead of simply enabling or disabling notifications for an entire app, NotiFlow can identify notifications by application, title, content, regular expression, or advanced expression, then decide what should happen to them and when.
 
-> **Project status:** NotiFlow is under active development. The `notiflow-dev` branch contains the current NotiFlow development version.
+> **Project status:** NotiFlow is under active development. The `dev/next-version` branch contains the current NotiFlow development version.
 
 ## Features
 
@@ -45,6 +45,9 @@ When a notification matches a rule, NotiFlow can:
 9. Disable Do Not Disturb 🔊
 10. Remove it after a delay ⏲️
 11. Replace it with a custom notification 📝
+12. Read notification content aloud with a customizable speech template
+
+Filters can also be run manually against current notifications, or configured with an optional cooldown. Durations can be entered in seconds, minutes or hours where supported.
 
 ### ⏰ Advanced scheduling
 
@@ -81,6 +84,7 @@ NotiFlow currently includes:
 
 - English 🇬🇧
 - French 🇫🇷
+- Chinese (Simplified and Traditional)
 - System language selection
 
 The language can be changed directly from the application settings.
@@ -134,7 +138,7 @@ This certificate fingerprint remains the same across future APK builds as long a
 
 The project is an Android/Gradle project. GitHub Actions can build the development and release APK variants from the repository workflow.
 
-The development version lives on the `notiflow-dev` branch.
+The development version lives on the `dev/next-version` branch.
 
 Prebuilt APK availability may change while the project is still under development. Always verify that you are downloading builds from this repository:
 

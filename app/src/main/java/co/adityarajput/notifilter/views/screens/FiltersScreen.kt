@@ -73,13 +73,39 @@ fun FiltersScreen(
                         { viewModel.selectedFilter = if (viewModel.selectedFilter == filter) null else filter }, null,
                         {
                             if (!isAdjustingPriorities) {
-                                IconButton({ viewModel.normalizePriorities(); isAdjustingPriorities = true }) { Icon(painterResource(R.drawable.format_line_spacing), stringResource(R.string.adjust_priorities)) }
-                                if (filter.action is Action.REPLACE) IconButton({ NotificationListener.createReplaceNotificationChannel(filter.id, true) }) { Icon(painterResource(R.drawable.notification_settings), stringResource(R.string.adjust_priorities)) }
-                                IconButton({ viewModel.dialogState = FilterDialogState.TOGGLE_HISTORY }) { Icon(painterResource(R.drawable.manage_history), stringResource(R.string.toggle_history, filter.historyEnabled.getToggleString())) }
-                                IconButton({ viewModel.dialogState = FilterDialogState.TOGGLE_FILTER }) { Icon(if (filter.enabled) painterResource(R.drawable.archive) else painterResource(R.drawable.unarchive), stringResource(R.string.toggle_filter, filter.enabled.getToggleString())) }
-                                IconButton({ goToUpsertFilterScreen(Json.encodeToString(filter)) }) { Icon(painterResource(R.drawable.edit), stringResource(R.string.edit_filter)) }
-                                IconButton({ goToUpsertFilterScreen(Json.encodeToString(filter.copy(id = 0, hits = 0))) }) { Icon(painterResource(R.drawable.duplicate), stringResource(R.string.duplicate_filter)) }
-                                IconButton({ viewModel.dialogState = FilterDialogState.DELETE }, colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.tertiary)) { Icon(painterResource(R.drawable.delete), stringResource(R.string.delete)) }
+                                var menuOpen by remember { mutableStateOf(false) }
+                                Box {
+                                    TextButton({ menuOpen = true }) { Text(stringResource(R.string.filter_actions)) }
+                                    DropdownMenu(menuOpen, { menuOpen = false }) {
+                                        DropdownMenuItem({ Text(stringResource(R.string.execute_filter_manually)) }, {
+                                            menuOpen = false
+                                            if (NotificationListener.isServiceInitialized)
+                                                NotificationListener.instance.executeFilterOnActiveNotifications(filter)
+                                        })
+                                        DropdownMenuItem({ Text(stringResource(R.string.rearrange_filters)) }, {
+                                            menuOpen = false; viewModel.normalizePriorities(); isAdjustingPriorities = true
+                                        })
+                                        if (filter.action is Action.REPLACE) DropdownMenuItem(
+                                            { Text(stringResource(R.string.configure_notifications)) },
+                                            { menuOpen = false; NotificationListener.createReplaceNotificationChannel(filter.id, true) },
+                                        )
+                                        DropdownMenuItem({ Text(stringResource(R.string.toggle_history, filter.historyEnabled.getToggleString())) }, {
+                                            menuOpen = false; viewModel.dialogState = FilterDialogState.TOGGLE_HISTORY
+                                        })
+                                        DropdownMenuItem({ Text(stringResource(R.string.toggle_filter, filter.enabled.getToggleString())) }, {
+                                            menuOpen = false; viewModel.dialogState = FilterDialogState.TOGGLE_FILTER
+                                        })
+                                        DropdownMenuItem({ Text(stringResource(R.string.edit_filter)) }, {
+                                            menuOpen = false; goToUpsertFilterScreen(Json.encodeToString(filter))
+                                        })
+                                        DropdownMenuItem({ Text(stringResource(R.string.duplicate_filter)) }, {
+                                            menuOpen = false; goToUpsertFilterScreen(Json.encodeToString(filter.copy(id = 0, hits = 0)))
+                                        })
+                                        DropdownMenuItem({ Text(stringResource(R.string.delete)) }, {
+                                            menuOpen = false; viewModel.dialogState = FilterDialogState.DELETE
+                                        })
+                                    }
+                                }
                             } else {
                                 IconButton({ viewModel.updatePriority(filter, true) }) { Icon(painterResource(R.drawable.up), stringResource(R.string.move_up)) }
                                 IconButton({ viewModel.updatePriority(filter, false) }) { Icon(painterResource(R.drawable.down), stringResource(R.string.move_down)) }

@@ -12,4 +12,27 @@
         <item quantity="one">%1$d correspondance</item>
         <item quantity="other">%1$d correspondances</item>
     </plurals>
+    <plurals name="day">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="hour_short">
+        <item quantity="one">%1$d h</item>
+        <item quantity="other">%1$d h</item>
+    </plurals>
+    <plurals name="minute_short">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="second">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="other">%1$d secondes</item>
+    </plurals>
+    <plurals name="second_short">
+        <item quantity="one">%1$d s</item>
+        <item quantity="other">%1$d s</item>
+    </plurals>
+    <string name="hour">{0, plural, =0 {0 heures} one {# heure} other {# heures}}</string>
+    <string name="minute">{0, plural, =0 {0 minutes} one {# minute} other {# minutes}}</string>
+    <string name="second">{0, plural, =0 {0 secondes} one {# seconde} other {# secondes}}</string>
 </resources>
