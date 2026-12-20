@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_notiflow">Over NotiFlow</string>
+    <string name="notiflow_description">Met NotiFlow bepaal je wanneer en hoe je meldingen ontvangt. Maak regels voor apps, titels of inhoud, gebruik reguliere of geavanceerde expressies, plan tijdvakken en kies acties zoals verwijderen, uitstellen, dempen, bundelen of vervangen.</string>
+    <string name="notiflow_origin">NotiFlow is een onafhankelijke fork van NotiFilter van BURG3R5 met uitgebreidere planning, vertalingen en meldingsbeheer.</string>
+    <string name="notiflow_links"><![CDATA[Licentie: <a href=\"https://github.com/bywilfried/NotiFlow/blob/main/license\">GNU GPLv3</a><br/>Broncode: <a href=\"https://github.com/bywilfried/NotiFlow\">GitHub</a><br/>Oorspronkelijk project: <a href=\"https://github.com/BURG3R5/NotiFilter\">NotiFilter by BURG3R5</a><br/><a href=\"https://github.com/BURG3R5/NotiFilter/wiki\">NotiFilter wiki</a> — De oorspronkelijke wiki blijft nuttig voor overgenomen functies.]]></string>
+    <string name="notiflow_maintainer"><![CDATA[NotiFlow — Onderhouden door <a href=\"https://github.com/bywilfried\">bywilfried</a><br/>Gebaseerd op <a href=\"https://github.com/BURG3R5/NotiFilter\">NotiFilter</a> (BURG3R5)]]></string>
+</resources>

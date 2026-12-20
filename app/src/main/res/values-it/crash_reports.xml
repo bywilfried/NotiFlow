@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Rapporti di arresto anomalo</string>
+    <string name="crash_reports_description">Leggi o esporta rapporti salvati localmente</string>
+    <string name="crash_report_notification_title">NotiFlow si è arrestato</string>
+    <string name="crash_report_notification_body">Tocca per leggere o esportare il rapporto.</string>
+    <string name="crash_report_empty">Nessun rapporto salvato.</string>
+    <string name="crash_report_copy">Copia</string>
+    <string name="crash_report_export">Esporta</string>
+    <string name="crash_report_copied">Rapporto copiato</string>
+    <string name="crash_report_exported">Rapporto esportato</string>
+    <string name="crash_report_export_failed">Impossibile esportare il rapporto</string>
+    <string name="crash_report_read_failed">Impossibile leggere il rapporto</string>
+    <string name="crash_report_privacy">I rapporti rimangono sul dispositivo. Controllali prima di condividerli: i messaggi di errore possono contenere dati personali.</string>
+</resources>

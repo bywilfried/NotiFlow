@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modern_filter_enabled">Ativo</string>
+    <string name="modern_dynamic_colors">Cores dinâmicas</string>
+    <string name="modern_dynamic_colors_description">Usar as cores do fundo de ecrã do Android.</string>
+    <string name="modern_filter_step">Passo %1$d de %2$d</string>
+</resources>

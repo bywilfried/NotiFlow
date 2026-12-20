@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_notifications">Notifiche in attesa</string>
+    <string name="no_pending_notifications">Nessuna notifica in attesa</string>
+    <string name="pending_notification_count">%1$d notifiche in attesa</string>
+    <string name="pending_filter_by_filter">Filtra per regola</string>
+    <string name="pending_all_filters">Tutte le regole</string>
+    <string name="pending_android_snoozes_dev">Tutte le notifiche posticipate di Android (sviluppatori)</string>
+    <string name="pending_no_android_snoozes">Android non segnala notifiche posticipate</string>
+    <string name="pending_android_tracked">Registrata da NotiFlow</string>
+    <string name="pending_android_untracked">Non registrata da NotiFlow</string>
+    <string name="pending_release_planned">Rilascio previsto: %1$s</string>
+    <string name="pending_android_status_present">Stato: ancora attiva</string>
+    <string name="pending_android_status_missing">Stato: rimossa da Android</string>
+    <string name="pending_release_planned_android_missing">Rilascio previsto: %1$s · Non più presente in Android</string>
+    <string name="pending_release_never">Mai</string>
+    <string name="pending_help_title">Informazioni sulle notifiche in attesa</string>
+    <string name="pending_help_text">Questa lista mostra le notifiche trattenute da NotiFlow fino al rilascio previsto. Una notifica rimane registrata anche se Android non la segnala più come posticipata, ad esempio se l’app la elimina o sostituisce. L’orario viene ricalcolato in base alle regole attive, senza anticipare la scadenza già comunicata ad Android. Una voce rimossa da Android potrebbe non riapparire.</string>
+    <string name="open_notification_title">Aprire questa notifica?</string>
+    <string name="open_notification_warning">Aprendo il contenuto, l’app o Android potrebbe segnarlo come letto o gestito e rimuovere la notifica, impedendone la ricomparsa all’orario previsto.</string>
+    <string name="open_notification_warning_history">Stai per aprire il contenuto associato. L’app potrebbe considerarlo letto o gestito.</string>
+    <string name="open_notification_confirm">Apri</string>
+    <string name="open_notification_cancel">Annulla</string>
+</resources>

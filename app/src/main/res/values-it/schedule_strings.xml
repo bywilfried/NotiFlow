@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_time_ranges">Nessun intervallo</string>
+    <string name="add_time_range">+ Aggiungi intervallo</string>
+    <plurals name="time_range_count">
+        <item quantity="one">%1$d intervallo</item>
+        <item quantity="other">%1$d intervalli</item>
+    </plurals>
+    <string name="weekly_timeline_title">Panoramica settimanale</string>
+    <string name="weekly_timeline_active">Periodi attivi</string>
+    <string name="weekly_timeline_inactive">Fuori pianificazione</string>
+    <string name="weekly_slot_add">Aggiungi intervallo</string>
+    <string name="weekly_slot_edit">Modifica intervallo</string>
+    <string name="weekly_slot_start">Inizio</string>
+    <string name="weekly_slot_end">Fine</string>
+    <string name="weekly_slot_next_week">La fine è nella settimana successiva.</string>
+    <string name="weekly_slot_full_week">Almeno un minuto alla settimana deve rimanere fuori pianificazione.</string>
+    <string name="weekly_slot_merged">Gli intervalli adiacenti o sovrapposti sono stati uniti.</string>
+    <string name="weekly_timeline_edit_hint">Tocca un intervallo colorato per modificarlo.</string>
+</resources>

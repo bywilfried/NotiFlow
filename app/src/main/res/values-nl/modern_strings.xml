@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="modern_filter_enabled">Actief</string>
+    <string name="modern_dynamic_colors">Dynamische kleuren</string>
+    <string name="modern_dynamic_colors_description">Gebruik de kleuren van je Android-achtergrond.</string>
+    <string name="modern_filter_step">Stap %1$d van %2$d</string>
+</resources>

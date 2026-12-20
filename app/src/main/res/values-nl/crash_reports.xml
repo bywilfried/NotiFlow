@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Crashrapporten</string>
+    <string name="crash_reports_description">Lokaal opgeslagen crashrapporten lezen of exporteren</string>
+    <string name="crash_report_notification_title">NotiFlow is gecrasht</string>
+    <string name="crash_report_notification_body">Tik om het rapport te lezen of exporteren.</string>
+    <string name="crash_report_empty">Geen crashrapporten opgeslagen.</string>
+    <string name="crash_report_copy">Kopiëren</string>
+    <string name="crash_report_export">Exporteren</string>
+    <string name="crash_report_copied">Rapport gekopieerd</string>
+    <string name="crash_report_exported">Rapport geëxporteerd</string>
+    <string name="crash_report_export_failed">Rapport exporteren mislukt</string>
+    <string name="crash_report_read_failed">Rapport lezen mislukt</string>
+    <string name="crash_report_privacy">Rapporten blijven op dit apparaat. Controleer ze voordat je ze deelt: foutmeldingen kunnen persoonsgegevens bevatten.</string>
+</resources>

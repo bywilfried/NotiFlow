@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Absturzberichte</string>
+    <string name="crash_reports_description">Lokal gespeicherte Absturzberichte lesen oder exportieren</string>
+    <string name="crash_report_notification_title">NotiFlow ist abgestürzt</string>
+    <string name="crash_report_notification_body">Tippe, um den Bericht zu lesen oder zu exportieren.</string>
+    <string name="crash_report_empty">Keine Absturzberichte gespeichert.</string>
+    <string name="crash_report_copy">Kopieren</string>
+    <string name="crash_report_export">Exportieren</string>
+    <string name="crash_report_copied">Bericht kopiert</string>
+    <string name="crash_report_exported">Bericht exportiert</string>
+    <string name="crash_report_export_failed">Bericht konnte nicht exportiert werden</string>
+    <string name="crash_report_read_failed">Bericht konnte nicht gelesen werden</string>
+    <string name="crash_report_privacy">Berichte bleiben auf dem Gerät. Prüfe sie vor dem Teilen: Fehlermeldungen können persönliche Daten enthalten.</string>
+</resources>

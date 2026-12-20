@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_section_language">Idioma</string>
+    <string name="language_description">Escolha o idioma do NotiFlow.</string>
+    <string name="language_system">Sistema</string>
+    <string name="language_english">Inglês</string>
+    <string name="language_french">Francês</string>
+    <string name="language_chinese_cn">简体中文（中国大陆）</string>
+    <string name="language_chinese_hk">繁體中文（香港）</string>
+    <string name="language_chinese_tw">繁體中文（台灣）</string>
+</resources>

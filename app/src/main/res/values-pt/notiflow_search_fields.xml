@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="match_all_notifications">Todas as notificações</string>
+    <string name="match_search_notification">Pesquisar um termo na notificação</string>
+    <string name="match_advanced_expression">Expressão avançada</string>
+    <string name="search_all_fields">Todos os campos abaixo</string>
+    <string name="search_all_fields_hint">Pesquisa no título, conteúdo, subtexto, texto expandido, resumo, linhas, título da conversa e canal.</string>
+    <string name="search_individual_fields">Ou escolher campos individualmente</string>
+    <string name="search_required">Obrigatório</string>
+    <string name="search_required_hint">Os campos obrigatórios têm de corresponder. Os restantes são combinados com OU.</string>
+    <string name="search_term">Termo ou expressão regular</string>
+    <string name="notification_field_title">Título</string>
+    <string name="notification_field_content">Conteúdo</string>
+    <string name="notification_field_subtext">Subtexto</string>
+    <string name="notification_field_big_text">Texto expandido</string>
+    <string name="notification_field_summary">Resumo</string>
+    <string name="notification_field_text_lines">Linhas de texto</string>
+    <string name="notification_field_conversation">Título da conversa</string>
+    <string name="notification_field_channel">Canal de notificação</string>
+</resources>

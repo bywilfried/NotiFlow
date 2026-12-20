@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crash_reports_title">Informes de fallos</string>
+    <string name="crash_reports_description">Leer o exportar informes guardados localmente</string>
+    <string name="crash_report_notification_title">NotiFlow se ha cerrado inesperadamente</string>
+    <string name="crash_report_notification_body">Pulsa para leer o exportar el informe.</string>
+    <string name="crash_report_empty">No hay informes de fallos guardados.</string>
+    <string name="crash_report_copy">Copiar</string>
+    <string name="crash_report_export">Exportar</string>
+    <string name="crash_report_copied">Informe copiado</string>
+    <string name="crash_report_exported">Informe exportado</string>
+    <string name="crash_report_export_failed">No se pudo exportar el informe</string>
+    <string name="crash_report_read_failed">No se pudo leer el informe</string>
+    <string name="crash_report_privacy">Los informes permanecen en el dispositivo. Revísalos antes de compartirlos: pueden contener datos personales.</string>
+</resources>

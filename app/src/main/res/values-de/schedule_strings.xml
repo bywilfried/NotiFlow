@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_time_ranges">Keine Zeiträume</string>
+    <string name="add_time_range">+ Zeitraum hinzufügen</string>
+    <plurals name="time_range_count">
+        <item quantity="one">%1$d Zeitraum</item>
+        <item quantity="other">%1$d Zeiträume</item>
+    </plurals>
+    <string name="weekly_timeline_title">Wochenübersicht</string>
+    <string name="weekly_timeline_active">Aktive Zeiträume</string>
+    <string name="weekly_timeline_inactive">Außerhalb des Zeitplans</string>
+    <string name="weekly_slot_add">Zeitraum hinzufügen</string>
+    <string name="weekly_slot_edit">Zeitraum bearbeiten</string>
+    <string name="weekly_slot_start">Beginn</string>
+    <string name="weekly_slot_end">Ende</string>
+    <string name="weekly_slot_next_week">Das Ende liegt in der nächsten Woche.</string>
+    <string name="weekly_slot_full_week">Pro Woche muss mindestens eine Minute außerhalb des Zeitplans bleiben.</string>
+    <string name="weekly_slot_merged">Angrenzende oder überlappende Zeiträume wurden zusammengeführt.</string>
+    <string name="weekly_timeline_edit_hint">Tippe auf einen farbigen Zeitraum, um ihn zu bearbeiten.</string>
+</resources>

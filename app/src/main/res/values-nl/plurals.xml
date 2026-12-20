@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="day">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <plurals name="hour">
+        <item quantity="one">%1$d uur</item>
+        <item quantity="other">%1$d uur</item>
+    </plurals>
+    <plurals name="hour_short">
+        <item quantity="one">%1$d u</item>
+        <item quantity="other">%1$d u</item>
+    </plurals>
+    <plurals name="minute">
+        <item quantity="one">%1$d minuut</item>
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
+    <plurals name="minute_short">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <plurals name="second">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="other">%1$d seconden</item>
+    </plurals>
+    <plurals name="second_short">
+        <item quantity="one">%1$d sec</item>
+        <item quantity="other">%1$d sec</item>
+    </plurals>
+    <plurals name="hit">
+        <item quantity="one">%1$d overeenkomst</item>
+        <item quantity="other">%1$d overeenkomsten</item>
+    </plurals>
+    <string name="hour">{0, plural, =0 {0 uur} one {# uur} other {# uur}}</string>
+    <string name="minute">{0, plural, =0 {0 minuten} one {# minuut} other {# minuten}}</string>
+    <string name="second">{0, plural, =0 {0 seconden} one {# seconde} other {# seconden}}</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_time_ranges">Sem intervalos horários</string>
+    <string name="add_time_range">+ Adicionar intervalo</string>
+    <plurals name="time_range_count">
+        <item quantity="one">%1$d intervalo horário</item>
+        <item quantity="other">%1$d intervalos horários</item>
+    </plurals>
+    <string name="weekly_timeline_title">Vista semanal</string>
+    <string name="weekly_timeline_active">Períodos ativos</string>
+    <string name="weekly_timeline_inactive">Fora do horário</string>
+    <string name="weekly_slot_add">Adicionar período</string>
+    <string name="weekly_slot_edit">Editar período</string>
+    <string name="weekly_slot_start">Início</string>
+    <string name="weekly_slot_end">Fim</string>
+    <string name="weekly_slot_next_week">O fim está na semana seguinte.</string>
+    <string name="weekly_slot_full_week">Pelo menos um minuto por semana deve ficar fora do horário.</string>
+    <string name="weekly_slot_merged">Os períodos contíguos ou sobrepostos foram unidos.</string>
+    <string name="weekly_timeline_edit_hint">Toque num período colorido para o editar.</string>
+</resources>

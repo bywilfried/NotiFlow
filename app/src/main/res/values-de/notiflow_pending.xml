@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pending_notifications">Ausstehende Benachrichtigungen</string>
+    <string name="no_pending_notifications">Keine ausstehenden Benachrichtigungen</string>
+    <string name="pending_notification_count">%1$d ausstehende Benachrichtigungen</string>
+    <string name="pending_filter_by_filter">Nach Regel filtern</string>
+    <string name="pending_all_filters">Alle Regeln</string>
+    <string name="pending_android_snoozes_dev">Alle zurückgestellten Android-Benachrichtigungen (Entwicklerfunktion)</string>
+    <string name="pending_no_android_snoozes">Android meldet keine aufgeschobenen Benachrichtigungen</string>
+    <string name="pending_android_tracked">Von NotiFlow erfasst</string>
+    <string name="pending_android_untracked">Nicht von NotiFlow erfasst</string>
+    <string name="pending_release_planned">Geplante Freigabe: %1$s</string>
+    <string name="pending_android_status_present">Status: noch aktiv</string>
+    <string name="pending_android_status_missing">Status: von Android entfernt</string>
+    <string name="pending_release_planned_android_missing">Geplante Freigabe: %1$s · Nicht mehr in Android vorhanden</string>
+    <string name="pending_release_never">Nie</string>
+    <string name="pending_help_title">Über ausstehende Benachrichtigungen</string>
+    <string name="pending_help_text">Diese Liste zeigt von NotiFlow zurückgehaltene Benachrichtigungen bis zur geplanten Freigabe. Ein Eintrag bleibt bis dahin auch erhalten, wenn Android ihn nicht mehr als aufgeschoben meldet, etwa weil die App ihn löscht oder ersetzt. Die Freigabe wird aus aktiven Regeln neu berechnet, jedoch nie vor der Android bereits zugesagten Frist. Ein von NotiFlow gespeicherter Eintrag kann nach dem Entfernen durch Android möglicherweise nicht erneut erscheinen.</string>
+    <string name="open_notification_title">Diese Benachrichtigung öffnen?</string>
+    <string name="open_notification_warning">Beim Öffnen kann die App oder Android den Inhalt als gelesen oder bearbeitet markieren und die Benachrichtigung entfernen. Eine ausstehende Benachrichtigung erscheint dann möglicherweise nicht zur geplanten Zeit.</string>
+    <string name="open_notification_warning_history">Du öffnest den zugehörigen Inhalt. Die App kann ihn als gelesen oder bearbeitet markieren.</string>
+    <string name="open_notification_confirm">Öffnen</string>
+    <string name="open_notification_cancel">Abbrechen</string>
+</resources>
