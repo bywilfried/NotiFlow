@@ -22,8 +22,8 @@ android {
         applicationId = "com.bywilfried.notiflow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 40
-        versionName = "4.17.1"
+        versionCode = 41
+        versionName = "5.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
