@@ -48,31 +48,30 @@ fun Tile(
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp)) {
                 if (leadingIcon != null) leadingIcon()
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (compact) 1.dp else 3.dp)) {
-                    Text(leading, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(leading, style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelLarge, color = if (compact) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (status != null) {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Surface(
+                                shape = MaterialTheme.shapes.small,
+                                color = if (statusEnabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                                contentColor = if (statusEnabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                            ) {
+                                Text(status, Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelMedium)
+                            }
+                            Text(content, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                     if (trailing != null) Text(trailing, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (headerAction != null) headerAction()
             }
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             if (dividerBetweenTitleAndContent && !compact) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            if (status != null) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Surface(
-                        shape = MaterialTheme.shapes.small,
-                        color = if (statusEnabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
-                        contentColor = if (statusEnabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                    ) {
-                        Text(status, Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelMedium)
-                    }
-                    Text(content, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                }
-            } else {
-                Text(content, style = MaterialTheme.typography.bodyMedium)
-            }
+            if (!compact) Text(content, style = MaterialTheme.typography.bodyMedium)
             if (!preContent.isNullOrEmpty()) Text(preContent, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (prominentStatus != null) {
                 val statusColor = prominentStatusColor ?: MaterialTheme.colorScheme.primary
