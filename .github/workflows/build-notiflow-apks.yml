@@ -1,11 +1,11 @@
-name: Build signed NotiFlow APKs
+name: Build NotiFlow Dev
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build dev and release APKs
+    name: Build signed development APK
     runs-on: ubuntu-latest
 
     steps:
@@ -28,37 +28,40 @@ jobs:
         run: |
           printf '%s' "$KEYSTORE_FILE" | base64 --decode > "$RUNNER_TEMP/notiflow.jks"
 
-      - name: Build signed dev and release APKs
+      - name: Build signed dev APK
         env:
           NOTIFLOW_KEYSTORE_PATH: ${{ runner.temp }}/notiflow.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          ./gradlew app:assembleNightly
-          ./gradlew app:assembleRelease
+          NOTIFLOW_BUILD_NUMBER: ${{ github.run_number }}
+        run: ./gradlew app:assembleNightly
 
-      - name: Prepare APK files
+      - name: Prepare APK file
+        id: apk
         run: |
           mkdir -p build-apk
-          DEV_APK=$(find app/build/outputs/apk/nightly -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          RELEASE_APK=$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' | head -n 1)
-          test -n "$DEV_APK"
-          test -n "$RELEASE_APK"
-          cp "$DEV_APK" build-apk/NotiFlow-app-dev.apk
-          cp "$RELEASE_APK" build-apk/NotiFlow-app-release.apk
+          OUTPUT_DIR=app/build/outputs/apk/nightly
+          APK=$(find "$OUTPUT_DIR" -maxdepth 1 -type f -name '*.apk' | head -n 1)
+          test -n "$APK"
+          VERSION=$(jq -er '.elements[0].versionName' "$OUTPUT_DIR/output-metadata.json")
+          test "$VERSION" = "${VERSION%-dev #*}-dev #$GITHUB_RUN_NUMBER"
+          FILE_VERSION=$(printf '%s' "$VERSION" | sed 's/ #/-/g')
+          NAME="NotiFlow-v$FILE_VERSION"
+          cp "$APK" "build-apk/$NAME.apk"
+          echo "artifact_name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "apk_path=build-apk/$NAME.apk" >> "$GITHUB_OUTPUT"
 
-      - name: Verify APK signatures
+      - name: Verify APK signature
+        env:
+          APK_PATH: ${{ steps.apk.outputs.apk_path }}
         run: |
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
-          "$APKSIGNER" verify --verbose --print-certs build-apk/NotiFlow-app-dev.apk
-          "$APKSIGNER" verify --verbose --print-certs build-apk/NotiFlow-app-release.apk
+          "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
 
-      - name: Upload signed APKs
+      - name: Upload signed dev APK
         uses: actions/upload-artifact@v4
         with:
-          name: NotiFlow-APKs
-          path: |
-            build-apk/NotiFlow-app-dev.apk
-            build-apk/NotiFlow-app-release.apk
+          name: ${{ steps.apk.outputs.artifact_name }}
+          path: ${{ steps.apk.outputs.apk_path }}
           retention-days: 7
