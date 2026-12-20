@@ -10,6 +10,7 @@ plugins {
 }
 
 val notiFlowKeystorePath = System.getenv("NOTIFLOW_KEYSTORE_PATH")
+val notiFlowBuildNumber = System.getenv("NOTIFLOW_BUILD_NUMBER")?.toIntOrNull()?.takeIf { it > 0 } ?: 0
 
 android {
     namespace = "co.adityarajput.notifilter"
@@ -58,6 +59,7 @@ android {
                 signingConfigs.getByName("debug")
             }
             applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev #$notiFlowBuildNumber"
             resValue("string", "app_name", "NotiFlow")
             resValue("string", "app_name_launcher", "NotiFlow-dev")
         }
