@@ -4,36 +4,49 @@ import android.app.TimePickerDialog
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.models.Action
 import co.adityarajput.notifilter.data.models.TimeRange
+import co.adityarajput.notifilter.data.models.Schedule
 import co.adityarajput.notifilter.viewmodels.FormError
 import co.adityarajput.notifilter.viewmodels.UpsertFilterViewModel
 import co.adityarajput.notifilter.views.components.ErrorText
 import co.adityarajput.notifilter.views.components.DurationInput
+import java.text.DateFormatSymbols
 import java.util.Locale
 
 @Composable
 fun SchedulePage(viewModel: UpsertFilterViewModel) {
     val context = LocalContext.current
     val schedule = viewModel.state.values.schedule
+    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
 
     var pickerTarget by remember {
         mutableStateOf<Triple<Int, Int, Boolean>?>(null)
@@ -99,13 +112,13 @@ fun SchedulePage(viewModel: UpsertFilterViewModel) {
         ErrorText(R.string.invalid_time_range)
     }
 
+    WeeklyTimeline(schedule, locale)
+
     Column(
         Modifier.fillMaxWidth(),
     ) {
-        listOf(2, 3, 4, 5, 6, 7, 1).forEach { day ->
-            val dayName = java.text.DateFormatSymbols
-                .getInstance(Locale.getDefault())
-                .weekdays[day]
+        scheduleDays.forEach { day ->
+            val dayName = DateFormatSymbols.getInstance(locale).weekdays[day]
             val ranges = schedule.ranges[day].orEmpty()
 
             Column(
@@ -150,7 +163,7 @@ fun SchedulePage(viewModel: UpsertFilterViewModel) {
                         Text(
                             dayName,
                             color = if (ranges.isNotEmpty())
-                                MaterialTheme.colorScheme.onSurface
+                                MaterialTheme.colorScheme.onPrimary
                             else
                                 MaterialTheme.colorScheme.primary,
                             style = MaterialTheme.typography.labelLarge,
@@ -334,5 +347,109 @@ fun SchedulePage(viewModel: UpsertFilterViewModel) {
             viewModel.state.error == FormError.INVALID_FILTER_COOLDOWN_LENGTH,
             R.string.invalid_filter_cooldown_length,
         )
+    }
+}
+
+private val scheduleDays = listOf(2, 3, 4, 5, 6, 7, 1)
+
+private fun timelineTime(minutes: Int, locale: Locale): String =
+    String.format(locale, "%02d:%02d", minutes / 60, minutes % 60)
+
+/** Read-only preview of exactly the currently configured daily ranges. */
+@Composable
+private fun WeeklyTimeline(schedule: Schedule, locale: Locale) {
+    val activeColor = MaterialTheme.colorScheme.primary
+    val inactiveColor = MaterialTheme.colorScheme.surfaceVariant
+    val gridColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.26f)
+    val dayNames = DateFormatSymbols.getInstance(locale)
+    val labelWidth = 42.dp
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            stringResource(R.string.weekly_timeline_title),
+            style = MaterialTheme.typography.titleSmall,
+        )
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Box(Modifier.size(10.dp).background(activeColor, RoundedCornerShape(2.dp)))
+                Text(stringResource(R.string.weekly_timeline_active), style = MaterialTheme.typography.labelSmall)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Box(Modifier.size(10.dp).background(inactiveColor, RoundedCornerShape(2.dp)))
+                Text(stringResource(R.string.weekly_timeline_inactive), style = MaterialTheme.typography.labelSmall)
+            }
+        }
+        scheduleDays.forEach { day ->
+            val ranges = schedule.ranges[day].orEmpty()
+                .filter { it.start in 0..1440 && it.end in 0..1440 && it.start < it.end }
+            val summary = if (ranges.isEmpty()) stringResource(R.string.no_time_ranges)
+                else ranges.sortedBy { it.start }.joinToString(", ") {
+                    "${timelineTime(it.start, locale)} – ${timelineTime(it.end, locale)}"
+                }
+            val description = "${dayNames.weekdays[day]}: $summary"
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    dayNames.shortWeekdays[day],
+                    Modifier.width(labelWidth),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Canvas(
+                    Modifier.weight(1f).height(16.dp)
+                        .clip(RoundedCornerShape(4.dp))
+                        .semantics { contentDescription = description },
+                ) {
+                    drawRect(inactiveColor)
+                    ranges.forEach { range ->
+                        drawRect(
+                            activeColor,
+                            topLeft = Offset(size.width * range.start / 1440f, 0f),
+                            size = Size(size.width * (range.end - range.start) / 1440f, size.height),
+                        )
+                    }
+                    for (hour in listOf(6, 12, 18)) {
+                        val x = size.width * hour / 24f
+                        drawLine(gridColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 1.dp.toPx())
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.width(labelWidth))
+            BoxWithConstraints(Modifier.weight(1f)) {
+                val tickWidth = maxWidth / 5
+                listOf("00:00", "06:00", "12:00", "18:00", "24:00").forEachIndexed { index, label ->
+                    val offset = when (index) {
+                        0 -> 0.dp
+                        4 -> maxWidth - tickWidth
+                        else -> maxWidth * (index / 4f) - tickWidth / 2
+                    }
+                    Text(
+                        label,
+                        Modifier.offset(x = offset).width(tickWidth),
+                        style = MaterialTheme.typography.labelSmall,
+                        textAlign = when (index) {
+                            0 -> TextAlign.Start
+                            4 -> TextAlign.End
+                            else -> TextAlign.Center
+                        },
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
     }
 }
