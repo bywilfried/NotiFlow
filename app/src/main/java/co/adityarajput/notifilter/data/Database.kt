@@ -10,7 +10,7 @@ import co.adityarajput.notifilter.data.models.Notification
 
 @Database(
     entities = [Filter::class, Notification::class],
-    version = 15,
+    version = 16,
     autoMigrations = [
         AutoMigration(1, 2), AutoMigration(2, 3), AutoMigration(3, 4),
         AutoMigration(4, 5), AutoMigration(5, 6),
@@ -187,10 +187,43 @@ abstract class NotiFilterDatabase : RoomDatabase() {
             }
         }
 
+        // Schema 15 was also used by notification-report-improve (without cooldown).
+        // Both variants must migrate in place; do not reset filters or notification history.
+        val MIGRATION_15_16 = object : Migration(15, 16) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                val hasCooldown = db.query("PRAGMA table_info(filters)").use { cursor ->
+                    val nameIndex = cursor.getColumnIndexOrThrow("name")
+                    var found = false
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(nameIndex) == "cooldown") found = true
+                    }
+                    found
+                }
+                if (!hasCooldown) {
+                    db.execSQL("ALTER TABLE filters ADD COLUMN cooldown INTEGER DEFAULT NULL")
+                }
+
+                val converter = Converters()
+                val converted = mutableListOf<Pair<Int, String>>()
+                db.query("SELECT id, schedule FROM filters").use { cursor ->
+                    val idIndex = cursor.getColumnIndexOrThrow("id")
+                    val scheduleIndex = cursor.getColumnIndexOrThrow("schedule")
+                    while (cursor.moveToNext()) {
+                        val old = cursor.getString(scheduleIndex)
+                        val updated = converter.normalizeStoredSchedule(old)
+                        if (updated != old) converted.add(cursor.getInt(idIndex) to updated)
+                    }
+                }
+                converted.forEach { (id, schedule) ->
+                    db.execSQL("UPDATE filters SET schedule = ? WHERE id = ?", arrayOf<Any>(schedule, id))
+                }
+            }
+        }
+
         fun getDatabase(context: Context): NotiFilterDatabase {
             return instance ?: synchronized(this) {
                 Room.databaseBuilder(context, NotiFilterDatabase::class.java, "notifilter_database")
-                    .addMigrations(MIGRATION_9_10, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15)
+                    .addMigrations(MIGRATION_9_10, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16)
                     .build().also { instance = it }
             }
         }
