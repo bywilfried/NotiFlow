@@ -1,0 +1,6 @@
+<resources>
+    <string name="modern_filter_enabled">Enabled</string>
+    <string name="modern_dynamic_colors">Dynamic colors</string>
+    <string name="modern_dynamic_colors_description">Use the colors of your Android wallpaper.</string>
+    <string name="modern_filter_step">Step %1$d of %2$d</string>
+</resources>

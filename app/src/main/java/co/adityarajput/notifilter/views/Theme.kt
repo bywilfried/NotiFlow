@@ -1,6 +1,13 @@
 package co.adityarajput.notifilter.views
 
+import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -9,9 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import co.adityarajput.notifilter.R
 
 enum class Brightness(val icon: Int, val description: Int) {
@@ -21,46 +25,66 @@ enum class Brightness(val icon: Int, val description: Int) {
 }
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF7C70FF), // Purple
-    secondary = Color(0xFF2F6A43), // Green
-    tertiary = Color(0xFF904A49), // Red
-    error = Color(0xFF904A49), // Red
+    primary = Color(0xFF5948B5),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFE7DFFF),
+    onPrimaryContainer = Color(0xFF21105D),
+    secondary = Color(0xFF276443),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFC0EED0),
+    onSecondaryContainer = Color(0xFF092F1A),
+    tertiary = Color(0xFF904A49),
+    onTertiary = Color.White,
+    error = Color(0xFFBA1A1A),
+    background = Color(0xFFF9F7FC),
+    onBackground = Color(0xFF1C1B22),
+    surface = Color(0xFFF9F7FC),
+    onSurface = Color(0xFF1C1B22),
+    surfaceVariant = Color(0xFFE8E3ED),
+    onSurfaceVariant = Color(0xFF494550),
+    surfaceContainerLow = Color(0xFFF3EFF7),
+    surfaceContainer = Color(0xFFEEEAF3),
+    surfaceContainerHigh = Color(0xFFE8E4ED),
+    surfaceContainerHighest = Color(0xFFE2DEE7),
+    outline = Color(0xFF79747F),
+    outlineVariant = Color(0xFFCCC5D2),
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF7C70FF), // Purple
-    secondary = Color(0xFF70FFA4), // Green
-    tertiary = Color(0xFFFF7070), // Red
-    error = Color(0xFFFF7070), // Red
+    primary = Color(0xFFCABEFF),
+    onPrimary = Color(0xFF302178),
+    primaryContainer = Color(0xFF453596),
+    onPrimaryContainer = Color(0xFFE7DFFF),
+    secondary = Color(0xFF9AD9B1),
+    onSecondary = Color(0xFF00391F),
+    secondaryContainer = Color(0xFF145133),
+    onSecondaryContainer = Color(0xFFC0EED0),
+    tertiary = Color(0xFFFFB4AB),
+    onTertiary = Color(0xFF561E1D),
+    error = Color(0xFFFFB4AB),
+    background = Color(0xFF15141B),
+    onBackground = Color(0xFFE7E1EC),
+    surface = Color(0xFF15141B),
+    onSurface = Color(0xFFE7E1EC),
+    surfaceVariant = Color(0xFF494550),
+    onSurfaceVariant = Color(0xFFCCC5D2),
+    surfaceContainerLow = Color(0xFF1E1C25),
+    surfaceContainer = Color(0xFF22202A),
+    surfaceContainerHigh = Color(0xFF2D2A35),
+    surfaceContainerHighest = Color(0xFF383540),
+    outline = Color(0xFF96909E),
+    outlineVariant = Color(0xFF494550),
 )
 
-// region Custom colors
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
 
-private val Typography = Typography().run {
-    val firaMono = FontFamily(
-        Font(R.font.firamono_regular, FontWeight.Normal),
-        Font(R.font.firamono_medium, FontWeight.Medium),
-        Font(R.font.firamono_bold, FontWeight.Bold),
-    )
-
-    Typography(
-        displayLarge.copy(fontFamily = firaMono),
-        displayMedium.copy(fontFamily = firaMono),
-        displaySmall.copy(fontFamily = firaMono),
-        headlineLarge.copy(fontFamily = firaMono),
-        headlineMedium.copy(fontFamily = firaMono),
-        headlineSmall.copy(fontFamily = firaMono),
-        titleLarge.copy(fontFamily = firaMono),
-        titleMedium.copy(fontFamily = firaMono),
-        titleSmall.copy(fontFamily = firaMono),
-        bodyLarge.copy(fontFamily = firaMono),
-        bodyMedium.copy(fontFamily = firaMono),
-        bodySmall.copy(fontFamily = firaMono),
-        labelLarge.copy(fontFamily = firaMono),
-        labelMedium.copy(fontFamily = firaMono),
-        labelSmall.copy(fontFamily = firaMono),
-    )
-}
+private val AppTypography = Typography()
 
 data class AppColors(val warning: Color) {
     companion object {
@@ -77,17 +101,36 @@ object AppTheme {
         get() = LocalAppColors.current
 }
 
-// endregion
-
 @Composable
-fun Theme(brightness: Brightness = Brightness.SYSTEM, content: @Composable () -> Unit) {
+fun Theme(
+    brightness: Brightness = Brightness.SYSTEM,
+    dynamicColors: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     val isLightTheme =
         brightness == Brightness.LIGHT || (brightness == Brightness.SYSTEM && !isSystemInDarkTheme())
 
+    val context = LocalContext.current
+    val fallback = if (isLightTheme) LightColorScheme else DarkColorScheme
+    val colors = if (dynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val systemColors = if (isLightTheme) dynamicLightColorScheme(context) else dynamicDarkColorScheme(context)
+        // Keep semantic success and destructive colors consistent across wallpaper palettes.
+        systemColors.copy(
+            secondary = fallback.secondary,
+            onSecondary = fallback.onSecondary,
+            secondaryContainer = fallback.secondaryContainer,
+            onSecondaryContainer = fallback.onSecondaryContainer,
+            tertiary = fallback.tertiary,
+            onTertiary = fallback.onTertiary,
+        )
+    } else fallback
+
     CompositionLocalProvider(LocalAppColors provides if (isLightTheme) AppColors.Light else AppColors.Dark) {
         MaterialTheme(
-            if (isLightTheme) LightColorScheme else DarkColorScheme,
-            MaterialTheme.shapes, Typography, content,
+            colorScheme = colors,
+            shapes = AppShapes,
+            typography = AppTypography,
+            content = content,
         )
     }
 }

@@ -11,9 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.unit.sp
-import co.adityarajput.notifilter.R
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun Tile(
@@ -30,23 +29,52 @@ fun Tile(
     prominentStatus: String? = null,
     onProminentStatusClick: (() -> Unit)? = null,
     prominentStatusColor: Color? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    headerAction: (@Composable () -> Unit)? = null,
+    status: String? = null,
+    statusEnabled: Boolean = true,
 ) {
-    Card(Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_small)).animateContentSize(tween(300, easing = LinearOutSlowInEasing)).combinedClickable(onClick = onClick, onLongClick = onLongClick ?: onClick)) {
-        Column(Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.padding_large)), Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))) {
-            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                Text(leading, style = MaterialTheme.typography.bodySmall.copy(MaterialTheme.colorScheme.onSurfaceVariant, 11.sp))
-                if (trailing != null) Text(trailing, style = MaterialTheme.typography.bodySmall.copy(MaterialTheme.colorScheme.onSurfaceVariant, 8.sp))
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)
+            .animateContentSize(tween(300, easing = LinearOutSlowInEasing))
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick ?: onClick),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (leadingIcon != null) leadingIcon()
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(leading, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (trailing != null) Text(trailing, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (headerAction != null) headerAction()
             }
-            if (prominentStatus != null) Text(
-                prominentStatus,
-                Modifier.then(if (onProminentStatusClick != null) Modifier.clickable(onClick = onProminentStatusClick) else Modifier),
-                style = MaterialTheme.typography.titleSmall,
-                color = prominentStatusColor ?: MaterialTheme.colorScheme.primary,
-            )
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            if (dividerBetweenTitleAndContent) HorizontalDivider()
-            if (!preContent.isNullOrEmpty()) Text(preContent, style = MaterialTheme.typography.bodySmall, fontSize = 11.sp)
-            Text(content, style = MaterialTheme.typography.bodySmall)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (dividerBetweenTitleAndContent) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            if (status != null) {
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = if (statusEnabled) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = if (statusEnabled) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                ) {
+                    Text(status, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelMedium)
+                }
+            }
+            Text(content, style = MaterialTheme.typography.bodyMedium)
+            if (!preContent.isNullOrEmpty()) Text(preContent, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (prominentStatus != null) {
+                val statusColor = prominentStatusColor ?: MaterialTheme.colorScheme.primary
+                Surface(shape = MaterialTheme.shapes.small, color = statusColor.copy(alpha = 0.10f)) {
+                    Text(
+                        prominentStatus,
+                        Modifier.then(if (onProminentStatusClick != null) Modifier.clickable(onClick = onProminentStatusClick).heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically) else Modifier)
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = statusColor,
+                    )
+                }
+            }
             if (expanded) Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) { buttons() }
         }
     }

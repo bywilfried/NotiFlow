@@ -62,14 +62,14 @@ fun OnboardingScreen(goToFiltersScreen: () -> Unit = {}) {
                     Button(
                         { context.request(Permission.NOTIFICATION_LISTENER) },
                         Modifier.padding(dimensionResource(R.dimen.padding_large)),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) { Text(stringResource(R.string.grant_permission)) }
                 } else if (!hasPermissions.getValue(Permission.UNRESTRICTED_BACKGROUND_USAGE)) {
                     Text(stringResource(R.string.onboarding_info_2))
                     Button(
                         { context.request(Permission.UNRESTRICTED_BACKGROUND_USAGE) },
                         Modifier.padding(top = dimensionResource(R.dimen.padding_large)),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) { Text(stringResource(R.string.disable_optimization)) }
                     TextButton(goToFiltersScreen) {
                         Text(stringResource(R.string.skip))

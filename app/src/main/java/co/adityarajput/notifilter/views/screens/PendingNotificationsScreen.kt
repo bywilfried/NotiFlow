@@ -8,7 +8,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.*
 import androidx.compose.ui.text.style.TextAlign
 import co.adityarajput.notifilter.R
@@ -19,6 +18,7 @@ import co.adityarajput.notifilter.data.models.PendingNotification
 import co.adityarajput.notifilter.services.NotificationListener
 import co.adityarajput.notifilter.services.PendingNotificationRegistry
 import co.adityarajput.notifilter.utils.*
+import co.adityarajput.notifilter.views.AppTheme
 import co.adityarajput.notifilter.views.components.*
 import kotlinx.coroutines.delay
 import java.text.DateFormat
@@ -119,7 +119,7 @@ fun PendingNotificationsScreen(filterId: Int?, goBack: () -> Unit) {
                     } else {
                         stringResource(R.string.pending_android_status_missing)
                     }
-                    val androidStatusColor = if (item.androidPresent) Color(0xFF2E7D32) else Color(0xFFF57C00)
+                    val androidStatusColor = if (item.androidPresent) MaterialTheme.colorScheme.secondary else AppTheme.colors.warning
                     Tile(
                         n.title,
                         n.content,

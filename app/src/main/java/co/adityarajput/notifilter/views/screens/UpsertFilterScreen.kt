@@ -19,6 +19,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.data.models.*
@@ -55,6 +56,21 @@ fun UpsertFilterScreen(
             Modifier.padding(paddingValues),
             Arrangement.SpaceBetween,
         ) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val step = viewModel.state.page.ordinal + 1
+                Text(
+                    stringResource(R.string.modern_filter_step, step, FormPage.entries.size),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LinearProgressIndicator(
+                    progress = { step.toFloat() / FormPage.entries.size },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             AnimatedContent(
                 viewModel.state.page,
                 Modifier
@@ -88,11 +104,11 @@ fun UpsertFilterScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = dimensionResource(R.dimen.padding_large)),
+                    .padding(horizontal = dimensionResource(R.dimen.padding_large), vertical = 8.dp),
                 Arrangement.Center,
                 Alignment.Bottom,
             ) {
-                TextButton(
+                FilledTonalButton(
                     {
                         if (viewModel.state.page.isFirstPage()) {
                             goBack()
@@ -106,7 +122,6 @@ fun UpsertFilterScreen(
                     Modifier
                         .fillMaxWidth(0.5f)
                         .padding(end = dimensionResource(R.dimen.padding_small)),
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                 ) {
                     Text(
                         if (viewModel.state.page.isFirstPage()) stringResource(R.string.cancel)
@@ -115,7 +130,7 @@ fun UpsertFilterScreen(
                         fontWeight = FontWeight.Normal,
                     )
                 }
-                TextButton(
+                Button(
                     {
                         if (!viewModel.state.page.isFinalPage()) {
                             viewModel.updateForm(
@@ -133,7 +148,6 @@ fun UpsertFilterScreen(
                         .fillMaxWidth()
                         .padding(start = dimensionResource(R.dimen.padding_small)),
                     viewModel.state.error == null,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary),
                 ) {
                     Text(
                         if (viewModel.state.page.isFirstPage()) stringResource(R.string.skip)
@@ -220,11 +234,7 @@ private fun PackagePage(viewModel: UpsertFilterViewModel) {
         Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.package_name)) },
         placeholder = { Text(stringResource(R.string.package_name_placeholder)) },
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ),
+        shape = MaterialTheme.shapes.medium,
         singleLine = true,
     )
     Column(

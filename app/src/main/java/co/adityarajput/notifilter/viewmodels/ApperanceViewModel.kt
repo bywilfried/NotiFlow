@@ -9,4 +9,5 @@ import co.adityarajput.notifilter.views.Brightness
 
 class AppearanceViewModel : ViewModel() {
     var brightness by mutableStateOf(Brightness.entries.getOrElse(Preferences.brightness) { Brightness.DARK })
+    var dynamicColors by mutableStateOf(Preferences.dynamicColors)
 }

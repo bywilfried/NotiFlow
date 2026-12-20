@@ -4,17 +4,13 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import co.adityarajput.notifilter.R
 import co.adityarajput.notifilter.views.Theme
 
@@ -28,26 +24,19 @@ fun AppBar(
 ) {
     TopAppBar(
         {
-            val defaultFontSize = when {
-                canNavigateBack -> MaterialTheme.typography.headlineMedium.fontSize
-                else -> MaterialTheme.typography.headlineLarge.fontSize
-            }
-            var titleFontSize by remember(title, defaultFontSize) { mutableStateOf(defaultFontSize) }
             Text(
                 title,
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
-                softWrap = false,
-                style = MaterialTheme.typography.headlineMedium.copy(fontSize = titleFontSize),
-                onTextLayout = { result ->
-                    if (result.didOverflowWidth && titleFontSize > 18.sp) {
-                        titleFontSize = (titleFontSize.value - 1f).coerceAtLeast(18f).sp
-                    }
-                },
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
             )
         },
-        colors = TopAppBarDefaults.topAppBarColors().copy(
-            containerColor = MaterialTheme.colorScheme.primary,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
         ),
         navigationIcon = {
             if (canNavigateBack) {

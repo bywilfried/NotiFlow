@@ -110,7 +110,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                 Button(
                     { context.request(Permission.ACCESSIBILITY_SERVICE) },
                     Modifier.align(Alignment.CenterHorizontally),
-                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                 ) {
                     Text(
                         stringResource(R.string.enable_service),
@@ -281,7 +281,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                     Button(
                         { context.request(Permission.POST_NOTIFICATIONS) },
                         Modifier.align(Alignment.CenterHorizontally),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Text(
                             stringResource(R.string.grant_permission),
@@ -317,7 +317,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                             context.request(Permission.NOTIFICATION_POLICY)
                         },
                         Modifier.align(Alignment.CenterHorizontally),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Text(
                             stringResource(R.string.grant_permission),
@@ -352,7 +352,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                     Button(
                         { context.request(Permission.SCHEDULE_EXACT_ALARM) },
                         Modifier.align(Alignment.CenterHorizontally),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Text(
                             stringResource(R.string.disable_optimization),
@@ -420,7 +420,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                     Button(
                         { context.request(Permission.POST_NOTIFICATIONS) },
                         Modifier.align(Alignment.CenterHorizontally),
-                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                        colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                     ) {
                         Text(
                             stringResource(R.string.grant_permission),
@@ -494,7 +494,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
                         }
                     },
                     Modifier.align(Alignment.CenterHorizontally),
-                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                    colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
                 ) {
                     Text(
                         stringResource(R.string.test_tts),
@@ -554,7 +554,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             Button(
                 { context.request(Permission.ACCESSIBILITY_SERVICE) },
                 Modifier.align(Alignment.CenterHorizontally),
-                colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
             ) {
                 Text(
                     stringResource(R.string.make_tappable),
@@ -567,7 +567,7 @@ fun ColumnScope.ActionPage(viewModel: UpsertFilterViewModel) {
             Button(
                 context::addLogWidgetToHomeScreen,
                 Modifier.align(Alignment.CenterHorizontally),
-                colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                colors = ButtonDefaults.buttonColors(contentColor = MaterialTheme.colorScheme.onPrimary),
             ) {
                 Text(
                     stringResource(R.string.prompt_log_widget),

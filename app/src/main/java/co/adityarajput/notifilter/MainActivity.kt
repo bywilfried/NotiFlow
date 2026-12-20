@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: AppearanceViewModel = viewModel(factory = Provider.Factory)
 
-            Theme(viewModel.brightness) {
+            Theme(viewModel.brightness, viewModel.dynamicColors) {
                 Surface(
                     Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,

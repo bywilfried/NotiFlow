@@ -36,4 +36,9 @@ object Preferences {
     var brightness
         get() = settings.getInt(BRIGHTNESS, 2)
         set(value) = settings.edit { putInt(BRIGHTNESS, value) }
+
+    private const val DYNAMIC_COLORS = "dynamic_colors"
+    var dynamicColors
+        get() = settings.getBoolean(DYNAMIC_COLORS, false)
+        set(value) = settings.edit { putBoolean(DYNAMIC_COLORS, value) }
 }

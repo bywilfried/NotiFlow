@@ -24,6 +24,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import co.adityarajput.notifilter.BuildConfig
 import co.adityarajput.notifilter.crash.CrashReportActivity
@@ -87,7 +88,7 @@ fun SettingsScreen(
                 Modifier
                     .verticalScroll(rememberScrollState())
                     .padding(dimensionResource(R.dimen.padding_small)),
-                Arrangement.Top,
+                Arrangement.spacedBy(4.dp),
                 Alignment.CenterHorizontally,
             ) {
                 Card(
@@ -101,6 +102,8 @@ fun SettingsScreen(
                             dimensionResource(R.dimen.padding_large),
                             dimensionResource(R.dimen.padding_medium),
                         ),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium,
                     )
                     Row(
@@ -177,6 +180,8 @@ fun SettingsScreen(
                     ) {
                         Text(
                             stringResource(R.string.settings_section_2),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium,
                         )
                         Row(
@@ -209,7 +214,30 @@ fun SettingsScreen(
                                 }
                             }
                         }
-
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.modern_dynamic_colors), style = MaterialTheme.typography.titleSmall)
+                                    Text(
+                                        stringResource(R.string.modern_dynamic_colors_description),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Switch(
+                                    checked = viewModel.dynamicColors,
+                                    onCheckedChange = {
+                                        Preferences.dynamicColors = it
+                                        viewModel.dynamicColors = it
+                                    },
+                                )
+                            }
+                        }
                     }
                 }
                 Card(
@@ -266,6 +294,8 @@ fun SettingsScreen(
                             dimensionResource(R.dimen.padding_large),
                             dimensionResource(R.dimen.padding_medium),
                         ),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Medium,
                     )
                     Column(
