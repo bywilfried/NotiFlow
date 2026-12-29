@@ -1,12 +1,27 @@
 <h1 align="center">NotiFlow</h1>
 
-[☕ Support development](https://buymeacoffee.com/bywilfried)
 <p align="center">
   <img src="app/src/main/res/drawable-nodpi/notiflow_icon_main.png" alt="NotiFlow app icon" width="160" />
 </p>
 <p align="center">
   <strong>Fine-grained control over when and how Android notifications reach you.</strong>
 </p>
+
+<div align="center">
+
+[![Latest release](https://img.shields.io/github/v/release/bywilfried/NotiFlow?label=Latest%20release)](https://github.com/bywilfried/NotiFlow/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download-APK-blue)](https://github.com/bywilfried/NotiFlow/releases/latest)
+![Android 10+ (API 29)](https://img.shields.io/badge/Android-10%2B-3ddc84)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue)](license)
+
+[![Add to Obtainium](https://img.shields.io/badge/Obtainium-Add%20app-3949ab)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/bywilfried/NotiFlow)
+[![Add F-Droid / Neo Store repository](https://img.shields.io/badge/F--Droid%20%2F%20Neo%20Store-Add%20repository-287b45)](https://fdroid.link/#https://bywilfried-fdroid.netlify.app/fdroid/repo?fingerprint=45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F)
+
+[Explore the source](https://github.com/bywilfried/NotiFlow/tree/main) · [Releases](https://github.com/bywilfried/NotiFlow/releases) · [Report an issue](https://github.com/bywilfried/NotiFlow/issues) · [☕ Support development](https://buymeacoffee.com/bywilfried)
+
+[Other apps](https://apps.bywilfried.fr)
+
+</div>
 
 NotiFlow is a free and open-source Android application that lets you create rules to control notifications on your device.
 
@@ -157,11 +172,7 @@ This certificate fingerprint remains the same across future APK builds as long a
 
 The project is an Android/Gradle project. GitHub Actions can build the development and release APK variants from the repository workflow.
 
-The development version lives on the `dev/next-version` branch.
-
-Prebuilt APK availability may change while the project is still under development. Always verify that you are downloading builds from this repository:
-
-**https://github.com/bywilfried/NotiFlow**
+Always verify that you are downloading official builds using the links at the top of this README.
 
 ## 🌱 About the project
 
@@ -180,7 +191,5 @@ The original NotiFilter wiki remains a useful reference for functionality inheri
 ## 📜 License
 
 NotiFlow is free and open-source software licensed under the **GNU General Public License v3.0 (GPLv3)**, in accordance with the license of the original NotiFilter project.
-
-See the [license](license) file for the complete license text.
 
 Contributions and improvements are welcome.
