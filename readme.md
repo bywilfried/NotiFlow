@@ -19,7 +19,7 @@
 
 [Explore the source](https://github.com/bywilfried/NotiFlow/tree/main) · [Releases](https://github.com/bywilfried/NotiFlow/releases) · [Report an issue](https://github.com/bywilfried/NotiFlow/issues) · [☕ Support development](https://buymeacoffee.com/bywilfried)
 
-[Other apps](https://apps.bywilfried.fr)
+[Verify APK](#apk-signature-verification) · [Privacy policy](privacy.md) · [Other apps](https://apps.bywilfried.fr)
 
 </div>
 
@@ -136,7 +136,7 @@ NotiFlow is designed to work locally on your Android device.
 
 Because notification rules require access to notification content, Android will ask you to grant NotiFlow **Notification Access**. This permission is essential for the application to inspect and manage notifications according to your rules.
 
-See [privacy.md](privacy.md) for the project's privacy information.
+See the privacy policy linked above for details about Android backups, diagnostics and optional external services.
 
 ## 📦 Application variants
 
@@ -150,23 +150,31 @@ NotiFlow uses separate Android application IDs for development and release build
 
 Development and release builds are signed independently from the original NotiFilter application and therefore do not replace an existing NotiFilter installation.
 
-## 🔎 APK signature verification
+## APK signature verification
 
-Official NotiFlow development and release APKs are signed with the same NotiFlow signing certificate.
+**Official release package:** `com.bywilfried.notiflow`
 
-**SHA-256 fingerprint of the signing certificate:**
+**SHA-256 signing certificate fingerprint:**
 
 ```text
 30:59:E0:18:84:D0:E7:2E:CB:E3:8E:68:35:28:99:D3:17:6F:8E:86:6E:F3:E3:AF:5C:02:6F:83:55:99:2D:84
 ```
+
+With the Android SDK Build Tools installed, check the signature of your downloaded APK (replace the example filename with its actual local filename):
+
+```bash
+apksigner verify --verbose --print-certs "app.apk"
+```
+
+Verify that the command succeeds and that the SHA-256 certificate digest matches the expected value above. The signing certificate fingerprint remains the same while the same signing key is used; the SHA-256 checksum of the APK file itself generally changes with each build. This fingerprint is for the official release package, not the F-Droid repository signing certificate. Debug builds may have different signing keys.
+
+Reference: [Published F-Droid catalogue manifest](https://github.com/bywilfried/fdroid-repo/blob/netlify/fdroid/repo/catalog-manifest.json) (v5.0.0).
 
 Certificate subject:
 
 ```text
 CN=NotiFlow, OU=Android Release, O=NotiFlow
 ```
-
-This certificate fingerprint remains the same across future APK builds as long as they are signed with the official NotiFlow signing key. The SHA-256 of the APK file itself is different for each build and is therefore not used here as the permanent project identity.
 
 ## 🛠️ Building
 
